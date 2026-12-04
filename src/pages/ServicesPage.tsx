@@ -53,11 +53,10 @@ function Explorer({ category, index }: { category: Category; index: number }) {
                 key={item}
                 onClick={() => select(item)}
                 aria-pressed={item === selected}
-                className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all lg:px-5 ${
-                  item === selected
-                    ? 'border-ink bg-ink text-white shadow-lg lg:translate-x-2'
-                    : 'border-slate-200 bg-white hover:border-orange-300 hover:text-accent'
-                }`}
+                className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all lg:px-5 ${item === selected
+                  ? 'border-ink bg-ink text-white shadow-lg lg:translate-x-2'
+                  : 'border-slate-200 bg-white hover:border-orange-300 hover:text-accent'
+                  }`}
               >
                 {item}
                 <span aria-hidden="true" className={`hidden lg:inline ${item === selected ? 'text-orange-300' : 'text-slate-300'}`}>→</span>
@@ -84,7 +83,7 @@ function Explorer({ category, index }: { category: Category; index: number }) {
 }
 
 export default function ServicesPage() {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
 
   useEffect(() => {
     document.title = 'Services - Enerquest Solutions';
@@ -92,7 +91,7 @@ export default function ServicesPage() {
 
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-  }, [hash]);
+  }, [hash, key]);
 
   return (
     <div className="text-ink">
