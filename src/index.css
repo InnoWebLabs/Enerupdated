@@ -638,3 +638,10 @@ a.tilt-card { position: relative; }
   from { background-position: 0 100%; }
   to { background-position: 0 0; }
 }
+
+/* Photo collage that leans in 3D and drifts gently. */
+.collage { transform: perspective(1200px) rotateY(-9deg) rotateX(4deg); }
+.collage img { aspect-ratio: 4 / 3; object-fit: cover; animation: drift 6s ease-in-out infinite; }
+@keyframes drift {
+  50% { transform: translateY(-12px); }
+}
