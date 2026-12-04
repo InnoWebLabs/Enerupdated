@@ -13,28 +13,14 @@ import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
 
 export default function App() {
-  // The preloader itself is in index.html; this only slides it away.
+
   useEffect(() => {
-    const hide = () => document.getElementById("preloader")?.classList.add("done");
-    let timer: number;
-    // Long enough for the current to reach the last stage (1.7s), counted from page start.
-    const handleReady = () => {
-      timer = window.setTimeout(hide, Math.max(0, 1800 - performance.now()));
-    };
-    // Slow photos must not hold the whole site hostage.
-    const cap = window.setTimeout(hide, Math.max(0, 4000 - performance.now()));
-
-    if (document.readyState === "complete") {
-      handleReady();
-    } else {
-      window.addEventListener("load", handleReady);
-    }
-
-    return () => {
-      window.removeEventListener("load", handleReady);
-      clearTimeout(timer);
-      clearTimeout(cap);
-    };
+    // Long enough for the current to reach the last stage, counted from page start.
+    const timer = window.setTimeout(
+      () => document.getElementById("preloader")?.classList.add("done"),
+      Math.max(0, 1000 - performance.now()),
+    );
+    return () => clearTimeout(timer);
   }, []);
 
   return (

@@ -28,13 +28,13 @@ export default function ImageLightbox({
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      
+
       const handleEscape = (e: KeyboardEvent) => {
         if (e.key === 'Escape') onClose();
         if (e.key === 'ArrowRight' && onNext) onNext();
         if (e.key === 'ArrowLeft' && onPrev) onPrev();
       };
-      
+
       document.addEventListener('keydown', handleEscape);
       return () => {
         document.body.style.overflow = 'unset';
@@ -102,6 +102,10 @@ export default function ImageLightbox({
       >
         <img
           src={imageSrc}
+          // A newly added photo without a smaller copy in /images/view still shows.
+          onError={(e) => {
+            if (imageSrc.startsWith('/images/view/')) e.currentTarget.src = imageSrc.replace('/view/', '/');
+          }}
           alt={imageAlt}
           className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
         />

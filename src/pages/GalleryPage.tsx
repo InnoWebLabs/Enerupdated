@@ -14,7 +14,7 @@ const allPhotos = Array.from({ length: longest }, (_, i) =>
           {
             project: p.name,
             tag: p.tag,
-            src: encodeURI(`/images/${p.folder}/${p.photos[i]}`),
+            src: encodeURI(`/images/view/${p.folder}/${p.photos[i]}`),
             thumb: encodeURI(`/images/thumbs/${p.folder}/${p.photos[i]}.jpg`),
             alt: `${p.name}, photo ${i + 1}`,
           },

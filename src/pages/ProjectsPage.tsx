@@ -196,7 +196,7 @@ export default function ProjectsPage() {
       {open && project && (
         <ImageLightbox
           isOpen
-          imageSrc={encodeURI(`/images/${project.folder}/${project.photos[open.photo]}`)}
+          imageSrc={encodeURI(`/images/view/${project.folder}/${project.photos[open.photo]}`)}
           imageAlt={`${project.name}, photo ${open.photo + 1}`}
           onClose={() => setOpen(null)}
           onNext={() => step(1)}

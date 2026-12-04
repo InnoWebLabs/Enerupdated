@@ -12,7 +12,7 @@ import cover10 from '../public/images/projects/10.jpg';
 import cover11 from '../public/images/projects/11.jpg';
 import cover12 from '../public/images/projects/12.jpg';
 
-// Gallery thumbnails live in public/images/thumbs/<folder>/<photo>.jpg (640px); without one the full photo loads.
+// Smaller copies: public/images/thumbs/<folder>/<photo>.jpg (640px) and public/images/view/<folder>/<photo> (1920px, full screen). Without them the original loads.
 export const projectPhotos = [
   { name: 'Homag India', tag: 'Substation, panels & campus', folder: 'HOMAG', cover: cover0, photos: ["IMG-20220824-WA0014.jpg", "IMG20220205170049.jpg", "IMG_0406.jpg", "IMG_0408.jpg", "IMG_0414.jpg", "IMG_0417.jpg", "IMG_0419.jpg", "IMG_3355.jpg"] },
   { name: 'Meyer Organics', tag: 'HT yard & LT panels', folder: 'Meyer-Organics', cover: cover1, photos: ["IMG20220711174122.jpg", "IMG20220714162108.jpg", "IMG20220805154746.jpg", "IMG_0431.jpg", "IMG_0439.jpg", "IMG_0443.jpg", "IMG_0634.jpg", "IMG_0640.jpg"] },

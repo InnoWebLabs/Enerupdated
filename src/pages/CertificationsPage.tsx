@@ -117,7 +117,7 @@ export default function CertificationsPage() {
                 aria-label={`View ${c.title} document`}
                 className="mx-auto h-64 w-48 shrink-0 overflow-hidden rounded-lg bg-white shadow-2xl transition-transform hover:scale-105"
               >
-                <img src={c.img} alt="" className="h-full w-full object-cover object-top" />
+                <img src={c.img} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
               </button>
               <div>
                 <p className="eyebrow text-orange-300">{c.label}</p>
