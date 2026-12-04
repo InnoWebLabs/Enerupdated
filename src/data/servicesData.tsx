@@ -1,8 +1,4 @@
-import { useIntersectionObserver } from "./useIntersectionObserver";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-
-const electrificationServices = [
+export const electrificationServices = [
   "HT & LT Distribution solutions",
   "HT & LT Distribution Panels",
   "Internal and External Lighting Solutions",
@@ -15,7 +11,7 @@ const electrificationServices = [
   "AMC Services",
 ];
 
-const bmsServices = [
+export const bmsServices = [
   "WLD & RR System",
   "Public Addressable System",
   "Networking Solutions",
@@ -28,7 +24,7 @@ const bmsServices = [
   "Access Control System",
 ];
 
-const panelPortfolioServices = [
+export const panelPortfolioServices = [
   "Fire Hydrant Control Panel",
   "Process Automation Panel",
   "DG Synchronization Panel",
@@ -46,7 +42,7 @@ const panelPortfolioServices = [
   "SDB Panel",
 ];
 
-const plcServices = [
+export const plcServices = [
   "PLC Programming",
   "HMI Development",
   "SCADA Systems",
@@ -54,24 +50,7 @@ const plcServices = [
   "PLC Control Panel",
 ];
 
-const keyOfferings = [
-  "HT & LT Distribution Solutions",
-  "HT & LT Distribution Panels",
-  "Liasioning Services",
-  "Substation Designing",
-  "Earthing and Lightning",
-  "Lighting Solutions",
-  "Electrification",
-  "AMC Services",
-];
-
-const keyServices = [
-  { name: "HT & LT Distribution Solutions", icon: "fas fa-lightbulb" },
-  { name: "HT & LT Distribution Panels", icon: "fas fa-server" },
-  { name: "Liasioning Services", icon: "fas fa-random" },
-];
-
-const sectors = [
+export const sectors = [
   { name: "Hotels", icon: "fas fa-hotel" },
   { name: "Hospitals", icon: "fas fa-hospital" },
   { name: "Malls", icon: "fas fa-university" },
@@ -88,7 +67,7 @@ const sectors = [
   { name: "Multistore building", icon: "fas fa-city" },
 ];
 
-const manufacturers = [
+export const manufacturers = [
   {
     name: "Substation Designing",
     icon: "fas fa-lightbulb",
@@ -122,7 +101,7 @@ const manufacturers = [
 ];
 
 // Electrification details with real images and more elaborate descriptions
-const electrificationDetails: Record<string, { desc: string }> = {
+export const electrificationDetails: Record<string, { desc: string }> = {
   "HT & LT Distribution solutions": {
     desc: "Our HT & LT Distribution solutions are designed to ensure safe, reliable, and efficient power delivery for all types of facilities. We handle the complete process from load analysis, system design, and equipment selection to installation and commissioning. Our team uses the latest technology and adheres to strict safety standards, ensuring minimal downtime and maximum operational efficiency. We also provide ongoing support and maintenance, making us a trusted partner for your power distribution needs.",
   },
@@ -155,7 +134,7 @@ const electrificationDetails: Record<string, { desc: string }> = {
   },
 };
 
-const bmsDetails: Record<string, { desc: string }> = {
+export const bmsDetails: Record<string, { desc: string }> = {
   "WLD & RR System": {
     desc: "Our Water Leak Detection (WLD) and Room Response (RR) systems provide early warning and rapid response to water leaks, protecting your assets and minimizing downtime. We use advanced sensors and monitoring technology for real-time detection and alerting, and our team provides full installation, integration, and ongoing support.",
   },
@@ -188,7 +167,7 @@ const bmsDetails: Record<string, { desc: string }> = {
   },
 };
 
-const plcDetails: Record<string, { desc: string; img: string }> = {
+export const plcDetails: Record<string, { desc: string; img: string }> = {
   "PLC Programming": {
     desc: "PLC program development and troubleshooting for industrial automation applications, including machine sequencing, interlocks, and process control. Logic development, testing, commissioning, and system optimization to ensure reliable operation.",
     img: "/images/PLC/IMG01.jpeg",
@@ -211,7 +190,7 @@ const plcDetails: Record<string, { desc: string; img: string }> = {
   },
 };
 
-const panelPortfolioDetails: Record<string, { desc: string }> = {
+export const panelPortfolioDetails: Record<string, { desc: string }> = {
   "Fire Hydrant Control Panel": {
     desc:
       "A fire alarm control panel (FACP), or simply fire alarm panel is the controlling component of a fire alarm system. The panel receives information from devices designed to detect and report fires, monitors their operational integrity, and provides for automatic control of equipment.",
@@ -274,7 +253,7 @@ const panelPortfolioDetails: Record<string, { desc: string }> = {
   },
 };
 
-const manufacturersDetails: Record<string, { desc: string | JSX.Element }> = {
+export const manufacturersDetails: Record<string, { desc: string | JSX.Element }> = {
   "Substation Designing": {
     desc: (
       <div>
@@ -398,340 +377,3 @@ const manufacturersDetails: Record<string, { desc: string | JSX.Element }> = {
     ),
   },
 };
-
-export default function ServicesSection({
-  homepage = false,
-}: {
-  homepage?: boolean;
-}) {
-  const [ref, isVisible] = useIntersectionObserver<HTMLDivElement>({
-    threshold: 0.01,
-  });
-  const [modal, setModal] = useState<{
-    title: string;
-    desc: string | JSX.Element;
-    img: string;
-  } | null>(null);
-  const navigate = useNavigate();
-
-  return (
-    <section
-      id="services"
-      className="py-20 bg-gradient-to-b from-slate-50 via-white to-slate-100"
-    >
-      <div className="container mx-auto px-4">
-        <div
-          ref={ref}
-          className={`transition-all duration-1000 ${
-            isVisible ? "animate-fade-in-up" : "opacity-0"
-          }`}
-        >
-          {/* Hero card with background */}
-          <div className="mx-auto w-full max-w-5xl mb-16">
-            <div className="relative z-20 bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl border border-slate-100 p-6 sm:p-10 text-center">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-                Our Services
-              </h2>
-              {homepage && (
-                <div className="w-24 h-0.5 bg-gray-300 mx-auto mb-6 rounded-full" />
-              )}
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto font-light">
-                {homepage
-                  ? "We provide our customers with excellent quality and professional electrical contracting and maintenance services. We are experienced in the commercial and retail sector and have built a foundation of a strong customer base. We at Enerquest are dedicated to give the best quality service to our customers."
-                  : "We provide our customers with excellent quality and professional electrical contracting and maintenance services. We are experienced in the commercial and retail sector and have built a foundation of a strong customer base. We at Enerquest are dedicated to give the best quality service to our customers."}
-              </p>
-              {homepage && (
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs border border-blue-100 inline-flex items-center gap-2">
-                    <i className="fas fa-bolt" /> Electrical Contracting
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs border border-green-100 inline-flex items-center gap-2">
-                    <i className="fas fa-building" /> BMS Solutions
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs border border-amber-100 inline-flex items-center gap-2">
-                    <i className="fas fa-tools" /> Turnkey Projects
-                  </span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {!homepage && (
-            <>
-              {/* Electrification Section - Glassy, Modern */}
-              <div className="mb-14">
-                <h3 className="text-2xl md:text-3xl font-bold text-blue-700 flex items-center mb-2">
-                  <i className="fas fa-bolt mr-2 text-blue-500" />{" "}
-                  Electrification
-                </h3>
-                <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-blue-700 mb-6 rounded-full" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {electrificationServices.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="backdrop-blur-md bg-blue-50/60 border border-blue-100 rounded-xl px-5 py-3 flex items-center gap-3 shadow-sm hover:shadow-lg transition-all duration-200 hover:scale-[1.03] cursor-pointer"
-                      onClick={() =>
-                        setModal({
-                          title: item,
-                          desc: electrificationDetails[item].desc,
-                          img: "",
-                        })
-                      }
-                    >
-                      <span className="w-7 h-7 flex items-center justify-center rounded-full bg-blue-500 shadow text-white text-base">
-                        <i className="fas fa-dot-circle" />
-                      </span>
-                      <span className="text-blue-900 font-medium text-sm">
-                        {item}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Panel Portfolio Section - Glassy, Modern */}
-              <div className="mb-14">
-                <h3 className="text-2xl md:text-3xl font-bold text-purple-700 flex items-center mb-2">
-                  <i className="fas fa-th mr-2 text-purple-500" /> Panel Portfolio
-                </h3>
-                <div className="w-20 h-1 bg-gradient-to-r from-purple-400 to-purple-700 mb-6 rounded-full" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {panelPortfolioServices.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="backdrop-blur-md bg-purple-50/60 border border-purple-100 rounded-xl px-5 py-3 flex items-center gap-3 shadow-sm hover:shadow-lg transition-all duration-200 hover:scale-[1.03] cursor-pointer"
-                      onClick={() => setModal({title: item, desc: panelPortfolioDetails[item].desc, img: ""})}
-                    >
-                      <span className="w-7 h-7 flex items-center justify-center rounded-full bg-purple-500 shadow text-white text-base">
-                        <i className="fas fa-square" />
-                      </span>
-                      <span className="text-purple-900 font-medium text-sm">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* BMS Section - Glassy, Modern */}
-              <div className="mb-14">
-                <h3 className="text-2xl md:text-3xl font-bold text-green-700 flex items-center mb-2">
-                  <i className="fas fa-building mr-2 text-green-500" /> BMS
-                </h3>
-                <div className="w-20 h-1 bg-gradient-to-r from-green-400 to-green-700 mb-6 rounded-full" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {bmsServices.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="backdrop-blur-md bg-green-50/60 border border-green-100 rounded-xl px-5 py-3 flex items-center gap-3 shadow-sm hover:shadow-lg transition-all duration-200 hover:scale-[1.03] cursor-pointer"
-                      onClick={() =>
-                        setModal({
-                          title: item,
-                          desc: bmsDetails[item].desc,
-                          img: "",
-                        })
-                      }
-                    >
-                      <span className="w-7 h-7 flex items-center justify-center rounded-full bg-green-500 shadow text-white text-base">
-                        <i className="fas fa-check-circle" />
-                      </span>
-                      <span className="text-green-900 font-medium text-sm">
-                        {item}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* PLC & Automation Section - Glassy, Modern */}
-              <div className="mb-14">
-                <h3 className="text-2xl md:text-3xl font-bold text-amber-700 flex items-center mb-2">
-                  <i className="fas fa-microchip mr-2 text-amber-500" /> PLC &
-                  Automation Solutions
-                </h3>
-                <div className="w-20 h-1 bg-gradient-to-r from-amber-400 to-amber-700 mb-6 rounded-full" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {plcServices.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="backdrop-blur-md bg-amber-50/60 border border-amber-100 rounded-xl px-5 py-3 flex items-center gap-3 shadow-sm hover:shadow-lg transition-all duration-200 hover:scale-[1.03] cursor-pointer"
-                      onClick={() =>
-                        setModal({
-                          title: item,
-                          desc: plcDetails[item].desc,
-                          img: plcDetails[item].img,
-                        })
-                      }
-                    >
-                      <span className="w-7 h-7 flex items-center justify-center rounded-full bg-amber-500 shadow text-white text-base">
-                        <i className="fas fa-cogs" />
-                      </span>
-                      <span className="text-amber-900 font-medium text-sm">
-                        {item}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
-
-          {homepage && (
-            <div className="flex justify-center mt-6">
-              <button
-                className="text-blue-700 font-semibold hover:underline flex items-center gap-2"
-                onClick={() => navigate("/services")}
-                aria-label="View all services"
-              >
-                View all services
-                <span className="text-blue-700">→</span>
-              </button>
-            </div>
-          )}
-
-          {!homepage && (
-            <>
-              {/* Key Services Offering Section - Glassy, Modern */}
-              <div className="mb-14">
-                <h3 className="text-2xl md:text-3xl font-bold text-purple-700 flex items-center mb-2">
-                  <i className="fas fa-star mr-2 text-purple-500" /> Key
-                  Services Offering
-                </h3>
-                <div className="w-20 h-1 bg-gradient-to-r from-purple-400 to-purple-700 mb-6 rounded-full" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {keyOfferings.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="backdrop-blur-md bg-purple-50/60 border border-purple-100 rounded-xl px-5 py-3 flex items-center gap-3 shadow-sm hover:shadow-lg transition-all duration-200 hover:scale-[1.03]"
-                    >
-                      <span className="w-7 h-7 flex items-center justify-center rounded-full bg-purple-500 shadow text-white text-base">
-                        <i className="fas fa-dot-circle" />
-                      </span>
-                      <span className="text-purple-900 font-medium text-sm">
-                        {item}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Key Services Offering */}
-              <div className="mb-20">
-                <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-2">
-                  Key Services Offering
-                </h2>
-                <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-blue-700 mx-auto mb-10 rounded-full" />
-                <div className="flex flex-wrap justify-center gap-10">
-                  {keyServices.map((service, idx) => (
-                    <div key={idx} className="flex flex-col items-center">
-                      <div className="w-16 h-16 flex items-center justify-center rounded-full border-4 border-yellow-400 mb-3 bg-white shadow-lg">
-                        <i
-                          className={`${service.icon} text-2xl text-gray-700`}
-                        />
-                      </div>
-                      <span className="text-center text-gray-700 font-medium max-w-[160px]">
-                        {service.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Sectors We Serve */}
-              <div className="mb-20">
-                <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-2">
-                  We provide services to sectors
-                </h2>
-                <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-blue-700 mx-auto mb-10 rounded-full" />
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 justify-items-center">
-                  {sectors.map((sector, idx) => (
-                    <div key={idx} className="flex flex-col items-center">
-                      <div className="w-14 h-14 flex items-center justify-center rounded-full border-4 border-yellow-400 mb-2 bg-white shadow-md">
-                        <i className={`${sector.icon} text-xl text-gray-700`} />
-                      </div>
-                      <span className="text-center text-gray-700 text-sm font-medium max-w-[100px]">
-                        {sector.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Manufacturers Section - Glassmorphism, Compact, Transparent */}
-              <div className="py-10 px-2 mb-12">
-                <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-2 tracking-tight drop-shadow-sm">
-                  Manufacturers of All Kinds of Electrical Lt Panel Boards
-                </h2>
-                <div className="w-20 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 mx-auto mb-8 rounded-full opacity-80" />
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {manufacturers.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="backdrop-blur-md bg-white/60 border border-blue-100 rounded-xl p-6 flex flex-col items-center shadow-md hover:shadow-xl transition-all duration-200 group"
-                      style={{ minHeight: 270 }}
-                    >
-                      <div className="w-12 h-12 flex items-center justify-center rounded-full border-2 border-yellow-400 mb-3 bg-white/80 shadow-sm">
-                        <i
-                          className={`${item.icon} text-2xl text-yellow-400`}
-                        />
-                      </div>
-                      <h3 className="text-base font-semibold text-gray-900 mb-1 text-center tracking-wide group-hover:text-yellow-500 transition-colors">
-                        {item.name}
-                      </h3>
-                      <p className="text-gray-700 text-center mb-3 text-xs leading-relaxed">
-                        {item.desc}
-                      </p>
-                      <button
-                        className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-1.5 px-4 rounded-full text-xs transition-colors shadow group-hover:shadow-md mt-auto"
-                        onClick={() =>
-                          setModal({
-                            title: item.name,
-                            desc: manufacturersDetails[item.name]?.desc || "",
-                            img: "",
-                          })
-                        }
-                      >
-                        READ MORE
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Modal Popup */}
-      {modal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="bg-white/90 rounded-2xl shadow-2xl p-6 max-w-md w-full relative animate-fade-in-up">
-            <button
-              className="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl font-bold"
-              onClick={() => setModal(null)}
-            >
-              &times;
-            </button>
-            <h2 className="text-2xl font-bold text-gray-800 mb-2">
-              {modal.title}
-            </h2>
-            {typeof modal.desc === "string" ? (
-              <p className="text-gray-700 text-base whitespace-pre-line">
-                {modal.desc}
-              </p>
-            ) : (
-              <div className="text-gray-700 text-base">{modal.desc}</div>
-            )}
-            {modal.img && (
-              <div className="mt-4 rounded-lg overflow-hidden border border-gray-200 shadow-sm">
-                <img
-                  src={modal.img}
-                  alt={modal.title}
-                  className="w-full h-auto object-cover max-h-60"
-                />
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}

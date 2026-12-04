@@ -14,10 +14,10 @@ import homag from '../public/images/home/homag.jpg';
 import shakti from '../public/images/home/shakti.jpg';
 
 const services = [
-  { title: 'Electrification', img: electrification, text: 'HT & LT distribution, substations, lighting, earthing and liaisoning.' },
-  { title: 'LT Panels', img: panels, text: 'PCC, MCC, APFC, AMF and DG synchronisation panels, built to order.' },
-  { title: 'Building Systems', img: bms, text: 'Fire alarm, CCTV, access control, PA and networking.' },
-  { title: 'PLC & Automation', img: plc, text: 'PLC programming, HMI, SCADA and drive configuration.' },
+  { id: 'electrification', title: 'Electrification', img: electrification, text: 'HT & LT distribution, substations, lighting, earthing and liaisoning.' },
+  { id: 'panels', title: 'LT Panels', img: panels, text: 'PCC, MCC, APFC, AMF and DG synchronisation panels, built to order.' },
+  { id: 'building', title: 'Building Systems', img: bms, text: 'Fire alarm, CCTV, access control, PA and networking.' },
+  { id: 'automation', title: 'PLC & Automation', img: plc, text: 'PLC programming, HMI, SCADA and drive configuration.' },
 ];
 
 const projects = [
@@ -91,7 +91,7 @@ export default function HomePage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={i * 120} className={i % 2 ? 'lg:mt-12' : 'lg:mb-12'}>
-                <Link to="/services" onPointerMove={tilt} onPointerLeave={untilt} className="tilt-card group relative flex h-[27rem] items-end overflow-hidden rounded-2xl bg-ink text-white shadow-xl">
+                <Link to={`/services#${s.id}`} onPointerMove={tilt} onPointerLeave={untilt} className="tilt-card group relative flex h-[27rem] items-end overflow-hidden rounded-2xl bg-ink text-white shadow-xl">
                   <img src={s.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
                   <span aria-hidden="true" className="absolute right-5 top-4 font-display text-5xl font-extrabold text-white/80 drop-shadow-lg">0{i + 1}</span>

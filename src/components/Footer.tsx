@@ -3,7 +3,12 @@ import logo from '../public/images/enerquestlogo.png';
 import brochure from '../public/Enerquest_Solutions__Brochure.pdf';
 
 const links = ['About', 'Services', 'Projects', 'Certifications', 'Gallery', 'Contact'];
-const services = ['Electrification', 'LT Panels', 'Building Systems', 'PLC & Automation'];
+const services = [
+  ['electrification', 'Electrification'],
+  ['panels', 'LT Panels'],
+  ['building', 'Building Systems'],
+  ['automation', 'PLC & Automation'],
+];
 const socials = [
   { label: 'YouTube', icon: 'fab fa-youtube', href: 'https://www.youtube.com/@enerquestsolutions8096' },
   { label: 'LinkedIn', icon: 'fab fa-linkedin-in', href: 'https://www.linkedin.com/company/enerquest-soultions-pvt-ltd/' },
@@ -63,8 +68,8 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <h2 className={heading}>Services</h2>
           <ul className="space-y-3">
-            {services.map((s) => (
-              <li key={s}><Link to="/services" className={linkStyle}>{s}</Link></li>
+            {services.map(([id, name]) => (
+              <li key={id}><Link to={`/services#${id}`} className={linkStyle}>{name}</Link></li>
             ))}
           </ul>
         </div>
