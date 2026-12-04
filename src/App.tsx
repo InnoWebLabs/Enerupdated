@@ -17,10 +17,14 @@ export default function App() {
   const [isPreloading, setIsPreloading] = useState(true);
 
   useEffect(() => {
+    const started = performance.now();
+    let timer: number;
+    // Long enough for the current to reach the last stage (1.7s).
     const handleReady = () => {
-      // small delay to ensure smooth fade-out
-      setTimeout(() => setIsPreloading(false), 400);
+      timer = window.setTimeout(() => setIsPreloading(false), Math.max(0, 1800 - (performance.now() - started)));
     };
+    // Slow photos must not hold the whole site hostage.
+    const cap = window.setTimeout(() => setIsPreloading(false), 4000);
 
     if (document.readyState === "complete") {
       handleReady();
@@ -28,7 +32,11 @@ export default function App() {
       window.addEventListener("load", handleReady);
     }
 
-    return () => window.removeEventListener("load", handleReady);
+    return () => {
+      window.removeEventListener("load", handleReady);
+      clearTimeout(timer);
+      clearTimeout(cap);
+    };
   }, []);
 
   return (

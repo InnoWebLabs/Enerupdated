@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 interface ImageLightboxProps {
   isOpen: boolean;
   imageSrc: string;
   imageAlt: string;
+  caption?: string;
   onClose: () => void;
   onNext?: () => void;
   onPrev?: () => void;
@@ -15,12 +16,15 @@ export default function ImageLightbox({
   isOpen,
   imageSrc,
   imageAlt,
+  caption,
   onClose,
   onNext,
   onPrev,
   currentIndex,
   totalImages,
 }: ImageLightboxProps) {
+  const touchX = useRef(0);
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -45,6 +49,11 @@ export default function ImageLightbox({
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        const moved = e.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(moved) > 50) (moved < 0 ? onNext : onPrev)?.();
+      }}
     >
       {/* Close button */}
       <button
@@ -62,6 +71,12 @@ export default function ImageLightbox({
         <div className="absolute top-4 left-4 z-[10000] bg-white/10 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-medium">
           {currentIndex + 1} / {totalImages}
         </div>
+      )}
+
+      {caption && (
+        <p className="pointer-events-none absolute inset-x-4 bottom-4 z-[10000] mx-auto w-fit rounded-full bg-black/70 px-4 py-2 text-center text-sm font-medium text-white">
+          {caption}
+        </p>
       )}
 
       {/* Previous button */}
