@@ -39,7 +39,7 @@ export default function HeroSection() {
           We power industry, <span className="text-gradient-current">from grid to machine.</span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg [@media(max-height:500px)]:hidden">
-          Class 1 electrical contractors for turnkey substations up to 11/33 kV, LT panels and automation.
+          Supergrade Licensed Electrical Contractors &amp; Engineers
         </p>
         <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
           <Link to="/contact" className="btn-accent">

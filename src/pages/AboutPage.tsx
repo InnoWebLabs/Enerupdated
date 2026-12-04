@@ -7,8 +7,7 @@ import { projectPhotos } from '../data/projectPhotos';
 import hvImage from '../public/images/home/electrification.jpg';
 import panelImage from '../public/images/home/panels.jpg';
 import campusImage from '../public/images/home/homag.jpg';
-import panelBrochure from '../public/Enerquest_Panel_Brochure.pdf';
-import solutionsBrochure from '../public/Enerquest_Solutions__Brochure.pdf';
+import brochure from '../public/Enerquest_brouchure_2027.pdf';
 import siteImage from '../public/images/home/applied-materials.jpg';
 import factoryImage from '../public/images/home/shakti.jpg';
 
@@ -139,8 +138,8 @@ export default function AboutPage() {
               Electrical work, <span className="text-gradient-current">done properly.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl leading-relaxed text-slate-300 md:text-lg lg:mx-0">
-              Enerquest Solutions Private Limited is a Government of Karnataka licensed Class 1 electrical contractor based
-              in Bengaluru. We deliver end-to-end turnkey electrical services, from substations (up to 11/33 kV) and
+              Enerquest Solutions Private Limited is a Supergrade Licensed Engineering, Procurement &amp; Construction
+              Contractor based in Bengaluru. We deliver end-to-end turnkey electrical services, from substations (up to 33 kV) and
               switchgear to building automation, testing, commissioning and maintenance, for industrial, commercial and
               retail sectors.
             </p>
@@ -163,7 +162,7 @@ export default function AboutPage() {
           {[
             { value: <><AnimatedCounter end={500} />+</>, label: 'Projects' },
             { value: <><AnimatedCounter end={15} />+</>, label: 'Years experience' },
-            { value: '11/33 kV', label: 'Substation capacity' },
+            { value: <><span className="block text-sm sm:inline md:text-xl">Up to </span><span className="whitespace-nowrap">33 kV</span></>, label: 'Substation capacity' },
             { value: '24/7', label: 'Support' },
           ].map((stat) => (
             <div key={stat.label} className="glow-card flex flex-col-reverse rounded-xl p-5 text-center">
@@ -207,11 +206,8 @@ export default function AboutPage() {
             <h3 className="mt-5 font-display text-lg font-bold">Quality and safety</h3>
             <p className="mt-1 text-slate-600">We deliver on time and within budget, while maintaining strict safety and quality standards (ISO 9001:2015).</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={solutionsBrochure} download="Enerquest_Solutions_Brochure.pdf" className="btn-accent">
-                <i className="fas fa-download" aria-hidden="true" /> Company Brochure
-              </a>
-              <a href={panelBrochure} download="Enerquest_Panel_Brochure.pdf" className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 px-7 py-3.5 font-semibold transition hover:border-ink">
-                <i className="fas fa-download" aria-hidden="true" /> Panel Brochure
+              <a href={brochure} download="Enerquest_Brochure_2027.pdf" className="btn-accent">
+                <i className="fas fa-download" aria-hidden="true" /> Download Brochure
               </a>
             </div>
           </Reveal>
@@ -228,14 +224,14 @@ export default function AboutPage() {
             <div className="h-full rounded-3xl border border-slate-200 bg-white p-8 shadow-lg md:p-10">
               <i className="fas fa-eye text-3xl text-accent" aria-hidden="true" />
               <h2 className="mt-5 font-display text-2xl font-extrabold md:text-3xl">Our vision</h2>
-              <p className="mt-3 text-lg leading-relaxed text-slate-600">To be the most trusted electrical partner, delivering integrity, accountability and efficient solutions that are right for the client.</p>
+              <p className="mt-3 text-lg leading-relaxed text-slate-600">To become a trusted electrical engineering and contracting company, known for quality work, reliable service, practical solutions, and timely project delivery. We aim to grow with our customers by providing safe, efficient, and sustainable electrical, automation, and BMS solutions.</p>
             </div>
           </Reveal>
           <Reveal delay={120}>
             <div className="hero-grid-bg h-full rounded-3xl bg-ink p-8 text-white shadow-lg md:p-10">
               <i className="fas fa-bullseye text-3xl text-orange-300" aria-hidden="true" />
               <h2 className="mt-5 font-display text-2xl font-extrabold md:text-3xl">Our mission</h2>
-              <p className="mt-3 text-lg leading-relaxed text-slate-300">Deliver safe, reliable and cost-effective electrical designs and services through continuous improvement, quality management and engaged teams.</p>
+              <p className="mt-3 text-lg leading-relaxed text-slate-300">To provide reliable and efficient electrical and automation solutions that help industries, businesses, and infrastructure grow with confidence. We focus on quality engineering, innovation, safety, and timely execution while understanding our customers’ needs and delivering practical solutions that create long-term value. We are committed to building strong relationships through honesty, professionalism, and responsible business practices.</p>
             </div>
           </Reveal>
         </div>

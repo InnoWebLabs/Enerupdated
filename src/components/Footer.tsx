@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import logo from '../public/images/enerquestlogo.png';
-import brochure from '../public/Enerquest_Solutions__Brochure.pdf';
+import brochure from '../public/Enerquest_brouchure_2027.pdf';
 
 const links = ['About', 'Services', 'Projects', 'Certifications', 'Gallery', 'Contact'];
 const services = [
@@ -71,7 +71,7 @@ export default function Footer() {
           <p className="mt-5 max-w-sm leading-relaxed text-slate-300">
             Government of Karnataka licensed Class 1 electrical contractor and engineering company, based in Bengaluru.
           </p>
-          <a href={brochure} download="Enerquest_Solutions_Brochure.pdf" className="btn-accent mt-6 !rounded-full !px-6 !py-3 text-sm">
+          <a href={brochure} download="Enerquest_Brochure_2027.pdf" className="btn-accent mt-6 !rounded-full !px-6 !py-3 text-sm">
             <i className="fas fa-download" aria-hidden="true" /> Download Brochure
           </a>
           <div className="mt-6 flex gap-3">

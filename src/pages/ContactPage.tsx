@@ -126,7 +126,8 @@ export default function ContactPage() {
         </div>
       </header>
 
-      <Reveal className="wrap relative -mt-28">
+      {/* Solid from the first frame: a fade would let the header edge show through the card. */}
+      <div className="wrap rise-in relative -mt-28">
         <div className="grid overflow-hidden rounded-3xl bg-white shadow-2xl shadow-ink/15 lg:grid-cols-5">
           <div className="p-6 sm:p-8 md:p-12 lg:col-span-3">
             <ContactForm />
@@ -173,7 +174,7 @@ export default function ContactPage() {
             </ol>
           </aside>
         </div>
-      </Reveal>
+      </div>
 
       <section className="py-16 md:py-24">
         <Reveal className="wrap text-center">

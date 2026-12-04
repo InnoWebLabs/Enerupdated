@@ -70,7 +70,7 @@ export default function HomePage() {
           {[
             { value: <><AnimatedCounter end={500} />+</>, label: 'Projects delivered' },
             { value: <><AnimatedCounter end={15} />+</>, label: 'Years of experience' },
-            { value: '11/33 kV', label: 'Substation capacity' },
+            { value: <><span className="block text-sm sm:inline md:text-xl">Up to </span><span className="whitespace-nowrap">33 kV</span></>, label: 'Substation capacity' },
             { value: '24/7', label: 'Support' },
           ].map((s) => (
             <div key={s.label} className="glow-card flex flex-col-reverse rounded-xl p-5 text-center md:p-7">

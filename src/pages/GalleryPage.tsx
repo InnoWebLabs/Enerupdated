@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ImageLightbox from '../components/ImageLightbox';
 import ProjectRing from '../components/ProjectRing';
 import QuoteBanner from '../components/QuoteBanner';
@@ -68,6 +68,93 @@ const videos = [
   ['tlQlAqkXIrI', 'Susheela Farm'],
 ];
 
+// One scrollable row of pills: never wraps into uneven lines, whatever the number of projects.
+const FILTERS = [{ name: 'All', count: allPhotos.length }, ...projectPhotos.map((p) => ({ name: p.name, count: p.photos.length }))];
+
+function ProjectFilter({ value, onChange }: { value: string; onChange: (name: string) => void }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  const measure = () => {
+    const el = track.current;
+    if (!el) return;
+    setEdges({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 4 });
+  };
+
+  useEffect(() => {
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  // Keep the chosen pill in view, including when it was picked from the ring in the header.
+  // Scrolls only the row sideways, never the page.
+  useEffect(() => {
+    const el = track.current;
+    const pill = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!el || !pill) return;
+    el.scrollTo({ left: pill.offsetLeft - (el.clientWidth - pill.offsetWidth) / 2, behavior: 'smooth' });
+  }, [value]);
+
+  const nudge = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.7, behavior: 'smooth' });
+
+  const arrow = (dir: 1 | -1, hidden: boolean) => (
+    <button
+      type="button"
+      onClick={() => nudge(dir)}
+      aria-label={dir === 1 ? 'Scroll projects right' : 'Scroll projects left'}
+      tabIndex={hidden ? -1 : 0}
+      className={`absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-lg transition hover:border-accent hover:text-accent md:flex ${
+        dir === 1 ? 'right-1' : 'left-1'
+      } ${hidden ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+    >
+      <i className={`fas fa-chevron-${dir === 1 ? 'right' : 'left'} text-sm`} aria-hidden="true" />
+    </button>
+  );
+
+  return (
+    <div className="relative mt-8 rounded-full border border-slate-200 bg-white/80 shadow-sm backdrop-blur">
+      {arrow(-1, edges.start)}
+      <div
+        ref={track}
+        onScroll={measure}
+        className="no-scrollbar relative flex gap-1.5 overflow-x-auto scroll-smooth px-2 py-2 md:px-12"
+        style={{
+          maskImage: `linear-gradient(90deg, ${edges.start ? '#000' : 'transparent'}, #000 3rem, #000 calc(100% - 3rem), ${edges.end ? '#000' : 'transparent'})`,
+        }}
+      >
+        {FILTERS.map((f, i) => {
+          const active = value === f.name;
+          // The pill after the selected one glows, hinting where to go next.
+          const isNext = i === (FILTERS.findIndex((x) => x.name === value) + 1) % FILTERS.length;
+          return (
+            <button
+              key={f.name}
+              type="button"
+              onClick={() => onChange(f.name)}
+              aria-pressed={active}
+              className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
+                active ? 'bg-ink text-white shadow-md' : isNext ? 'next-hint bg-orange-50 text-accent ring-2 ring-accent/60' : 'text-slate-600 hover:bg-slate-100 hover:text-ink'
+              }`}
+            >
+              {isNext && <i className="fas fa-arrow-right text-xs" aria-hidden="true" />}
+              {f.name}
+              <span
+                className={`rounded-full px-2 py-0.5 text-[0.7rem] font-bold tabular-nums transition-colors ${
+                  active ? 'bg-accent text-white' : 'bg-slate-100 text-slate-500'
+                }`}
+              >
+                {f.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {arrow(1, edges.end)}
+    </div>
+  );
+}
+
 export default function GalleryPage() {
   const [filter, setFilter] = useState('All');
   const [moving, setMoving] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -90,9 +177,6 @@ export default function GalleryPage() {
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.1] md:text-6xl">
             Our work, <span className="text-gradient-current">frame by frame.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-slate-300 md:text-lg">
-            {allPhotos.length} site photographs and {videos.length} videos from {projectPhotos.length} projects.
-          </p>
         </div>
         <div className="mt-2 md:mt-4">
           <ProjectRing
@@ -104,6 +188,44 @@ export default function GalleryPage() {
         </div>
       </header>
 
+      <section className="hero-grid-bg border-t border-white/10 bg-ink py-16 text-white md:py-24" aria-labelledby="videos">
+        <div className="wrap">
+          <p className="eyebrow text-orange-300">In motion</p>
+          <h2 id="videos" className="mt-3 font-display text-3xl font-extrabold md:text-5xl">
+            Project videos
+          </h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {videos.map(([id, name], i) => (
+              <Reveal key={id} delay={(i % 3) * 100}>
+                <div className="glow-card overflow-hidden rounded-2xl">
+                  <div className="aspect-video">
+                    {playing === id ? (
+                      <iframe
+                        src={`https://www.youtube.com/embed/${id}?autoplay=1`}
+                        title={`${name} project video`}
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowFullScreen
+                        className="h-full w-full"
+                      />
+                    ) : (
+                      <button onClick={() => setPlaying(id)} aria-label={`Play ${name} video`} className="group relative block h-full w-full">
+                        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        <span className="absolute inset-0 flex items-center justify-center bg-ink/30 transition group-hover:bg-ink/10">
+                          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent shadow-xl transition-transform group-hover:scale-110">
+                            <i className="fas fa-play" aria-hidden="true" />
+                          </span>
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                  <p className="p-4 font-display font-bold">{name}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="dot-bg scroll-mt-20 overflow-hidden bg-slate-50 py-16 md:py-24" id="photos" aria-labelledby="wall">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -112,7 +234,6 @@ export default function GalleryPage() {
               <h2 id="wall" className="mt-3 font-display text-3xl font-extrabold md:text-5xl">
                 {filter === 'All' ? 'Straight from the site' : filter}
               </h2>
-              <p className="mt-3 text-slate-600">{photos.length} photos. Tap any one to view it full screen.</p>
             </div>
             {filter === 'All' && (
               <button
@@ -125,21 +246,7 @@ export default function GalleryPage() {
             )}
           </div>
 
-          <div className="mt-8 flex gap-3 overflow-x-auto pb-3 md:flex-wrap">
-            {[{ name: 'All', cover: projectPhotos[0].cover }, ...projectPhotos].map((p) => (
-              <button
-                key={p.name}
-                onClick={() => setFilter(p.name)}
-                aria-pressed={filter === p.name}
-                className={`flex shrink-0 items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-5 text-sm font-semibold transition ${
-                  filter === p.name ? 'border-ink bg-ink text-white shadow-lg' : 'border-slate-200 bg-white text-slate-700 hover:border-accent'
-                }`}
-              >
-                <img src={p.cover} alt="" className="h-9 w-9 rounded-full object-cover" />
-                {p.name}
-              </button>
-            ))}
-          </div>
+          <ProjectFilter value={filter} onChange={setFilter} />
         </div>
 
         {drifting ? (
@@ -178,44 +285,6 @@ export default function GalleryPage() {
             ))}
           </ul>
         )}
-      </section>
-
-      <section className="hero-grid-bg bg-ink py-16 text-white md:py-24" aria-labelledby="videos">
-        <div className="wrap">
-          <p className="eyebrow text-orange-300">In motion</p>
-          <h2 id="videos" className="mt-3 font-display text-3xl font-extrabold md:text-5xl">
-            Project videos
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {videos.map(([id, name], i) => (
-              <Reveal key={id} delay={(i % 3) * 100}>
-                <div className="glow-card overflow-hidden rounded-2xl">
-                  <div className="aspect-video">
-                    {playing === id ? (
-                      <iframe
-                        src={`https://www.youtube.com/embed/${id}?autoplay=1`}
-                        title={`${name} project video`}
-                        allow="autoplay; encrypted-media; picture-in-picture"
-                        allowFullScreen
-                        className="h-full w-full"
-                      />
-                    ) : (
-                      <button onClick={() => setPlaying(id)} aria-label={`Play ${name} video`} className="group relative block h-full w-full">
-                        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
-                        <span className="absolute inset-0 flex items-center justify-center bg-ink/30 transition group-hover:bg-ink/10">
-                          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent shadow-xl transition-transform group-hover:scale-110">
-                            <i className="fas fa-play" aria-hidden="true" />
-                          </span>
-                        </span>
-                      </button>
-                    )}
-                  </div>
-                  <p className="p-4 font-display font-bold">{name}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </section>
 
       <QuoteBanner />

@@ -93,14 +93,14 @@ export default function ProjectsPage() {
             Real photographs from our sites, for industrial, commercial and retail clients in India and abroad.
           </p>
           <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-3 gap-3">
-            {[
+            {([
               ['500+', 'Projects'],
-              ['11/33 kV', 'Capacity'],
+              [<><span className="block text-xs sm:inline sm:text-sm md:text-xl">Up to </span><span className="whitespace-nowrap">33 kV</span></>, 'Capacity'],
               ['3', 'Countries'],
-            ].map(([value, label]) => (
+            ] as const).map(([value, label]) => (
               <div key={label} className="glow-card flex flex-col-reverse rounded-xl p-4">
                 <dt className="text-xs text-slate-300 sm:text-sm">{label}</dt>
-                <dd className="text-gradient-current font-display text-2xl font-extrabold md:text-4xl">{value}</dd>
+                <dd className="text-gradient-current font-display text-xl font-extrabold sm:text-2xl md:text-4xl">{value}</dd>
               </div>
             ))}
           </dl>

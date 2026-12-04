@@ -69,6 +69,11 @@ export const sectors = [
 
 export const manufacturers = [
   {
+    name: "LT Panel Boards Manufacturing",
+    icon: "fas fa-server",
+    desc: "We manufacture all kinds of electrical LT panel boards, built to order for your site, load and control requirements.",
+  },
+  {
     name: "Substation Designing",
     icon: "fas fa-lightbulb",
     desc: "We are experts in switch yards of innumerous types of switching schemes and single line diagram finalization. We also perform survey and investigation of land, considerations of line orientation and taking block levels.",
@@ -253,127 +258,84 @@ export const panelPortfolioDetails: Record<string, { desc: string }> = {
   },
 };
 
-export const manufacturersDetails: Record<string, { desc: string | JSX.Element }> = {
+// What each core capability covers, shown when its row is opened on the Services page.
+export const manufacturersDetails: Record<string, { heading: string; points: string[] }> = {
+  "LT Panel Boards Manufacturing": {
+    heading: "Panels we build",
+    points: [
+      "Main LT, PCC and MCC Panels",
+      "Intelligent MCC and PLC Panels",
+      "APFC and AMF Panels",
+      "DG Synchronization Panels",
+      "Metering, PDB and SDB Panels",
+      "Chiller, AHU and Fire Hydrant Control Panels",
+      "Process Automation Panels",
+    ],
+  },
   "Substation Designing": {
-    desc: (
-      <div>
-        <strong>Substation Designing</strong>
-        <ul className="list-disc ml-6 mt-2">
-          <li>
-            Expert planning of switch yards, single line diagrams, and site
-            layouts
-          </li>
-          <li>
-            Preparation of technical specifications for all equipment (IS/IEC
-            standards)
-          </li>
-          <li>Design of control buildings, foundations, and civil works</li>
-          <li>Lightning protection and optimal illumination solutions</li>
-          <li>Support for procurement, approvals, and equipment erection</li>
-          <li>Coordination of testing, verification, and commissioning</li>
-        </ul>
-      </div>
-    ),
+    heading: "What we handle",
+    points: [
+      "Expert planning of switch yards, single line diagrams, and site layouts",
+      "Preparation of technical specifications for all equipment (IS/IEC standards)",
+      "Design of control buildings, foundations, and civil works",
+      "Lightning protection and optimal illumination solutions",
+      "Support for procurement, approvals, and equipment erection",
+      "Coordination of testing, verification, and commissioning",
+    ],
   },
   "Lighting Solutions": {
-    desc: (
-      <div>
-        <strong>Lighting Solutions for All Sectors</strong>
-        <ul className="list-disc ml-6 mb-2">
-          <li>
-            IT companies, outdoor lighting, apparel industries, machinery
-            manufacturing, warehouse sheds
-          </li>
-        </ul>
-        <strong>Indoor and Outdoor Lighting Services:</strong>
-        <ol className="list-decimal ml-6 mb-2">
-          <li>Lighting Design</li>
-          <li>Track Lighting</li>
-          <li>Hi-Bay Lighting</li>
-          <li>Emergency Lighting & Recessed Can lighting</li>
-          <li>Illumination level consideration</li>
-          <li>Decorative and Accent Lighting</li>
-          <li>Post lighting</li>
-          <li>Flood Lighting</li>
-        </ol>
-      </div>
-    ),
+    heading: "Indoor and outdoor lighting services",
+    points: [
+      "Lighting Design",
+      "Track Lighting",
+      "Hi-Bay Lighting",
+      "Emergency Lighting & Recessed Can lighting",
+      "Illumination level consideration",
+      "Decorative and Accent Lighting",
+      "Post lighting",
+      "Flood Lighting",
+    ],
   },
   Electrification: {
-    desc: (
-      <div>
-        <strong>Comprehensive Electrical Plan & Development</strong>
-        <p className="mb-2">
-          We design and execute electrical plans to ensure your satisfaction and
-          project success. Our team uses advanced AutoCAD programming for
-          electrical outline drawings, provides budget estimates, and manages
-          material procurement and delivery. We take full responsibility for
-          both design and construction, including project management and
-          compliance.
-        </p>
-        <strong>Our Services Include:</strong>
-        <ul className="list-disc ml-6 mb-2">
-          <li>Power Bus Bar & Lighting Trunking</li>
-          <li>Cable Ducts & Ladders</li>
-          <li>Cabling & Termination</li>
-          <li>Power wiring & Capacitor banks</li>
-          <li>
-            Switch gears & Switch Board assembly (High, Medium & Low voltages)
-          </li>
-          <li>Conducting & Cable management system – Wall, Floor</li>
-          <li>Voice & Data Networking solutions</li>
-          <li>Indoor & Outdoor substation structures</li>
-          <li>HT & LT Distribution Panels</li>
-        </ul>
-      </div>
-    ),
+    heading: "Our services include",
+    points: [
+      "Power Bus Bar & Lighting Trunking",
+      "Cable Ducts & Ladders",
+      "Cabling & Termination",
+      "Power wiring & Capacitor banks",
+      "Switch gears & Switch Board assembly (High, Medium & Low voltages)",
+      "Conducting & Cable management system – Wall, Floor",
+      "Voice & Data Networking solutions",
+      "Indoor & Outdoor substation structures",
+      "HT & LT Distribution Panels",
+      "Budget estimates, material procurement and delivery",
+      "End-to-end design, construction, project management and compliance",
+    ],
   },
   "Earthing and Lightning": {
-    desc: (
-      <div>
-        <strong>Earthing and Lightning Protection</strong>
-        <ul className="list-disc ml-6 mb-2">
-          <li>
-            Design of earthing systems for data centers and industrial
-            installations
-          </li>
-          <li>
-            Lightning protection system design and installation for all facility
-            types
-          </li>
-          <li>Compliance with safety standards and regulations</li>
-        </ul>
-      </div>
-    ),
+    heading: "What we handle",
+    points: [
+      "Design of earthing systems for data centers and industrial installations",
+      "Lightning protection system design and installation for all facility types",
+      "Compliance with safety standards and regulations",
+    ],
   },
   "Liasioning Services": {
-    desc: (
-      <div>
-        <strong>Liasioning Services</strong>
-        <ul className="list-disc ml-6 mb-2">
-          <li>Power sanctioning with the Electricity Board</li>
-          <li>Approval follow-up for substations and structures</li>
-          <li>Plan drawings and permissions from electrical inspector</li>
-          <li>
-            Documentation, technical clarifications, and regulatory compliance
-          </li>
-        </ul>
-      </div>
-    ),
+    heading: "What we handle",
+    points: [
+      "Power sanctioning with the Electricity Board",
+      "Approval follow-up for substations and structures",
+      "Plan drawings and permissions from electrical inspector",
+      "Documentation, technical clarifications, and regulatory compliance",
+    ],
   },
   "AMC Services": {
-    desc: (
-      <div>
-        <strong>Annual Maintenance Contract (AMC) Services</strong>
-        <ul className="list-disc ml-6 mb-2">
-          <li>Complete maintenance services for offices/premises</li>
-          <li>24/7 support by experienced and technically sound technicians</li>
-          <li>
-            Preventive maintenance, emergency support, and regular inspections
-          </li>
-          <li>Maximizing uptime and safety</li>
-        </ul>
-      </div>
-    ),
+    heading: "Annual Maintenance Contract coverage",
+    points: [
+      "Complete maintenance services for offices/premises",
+      "24/7 support by experienced and technically sound technicians",
+      "Preventive maintenance, emergency support, and regular inspections",
+      "Maximizing uptime and safety",
+    ],
   },
 };

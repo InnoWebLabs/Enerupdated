@@ -1,9 +1,8 @@
-import React, { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
-
-import { getChatbotResponse } from "../utils/chatbotLogic.ts";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRight, MessageCircle, Send, X, Zap } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+import { getChatbotResponse } from "../utils/chatbotLogic.ts";
 
 interface ChatbotMessage {
   id: number;
@@ -14,6 +13,50 @@ interface ChatbotMessage {
   route?: string;
 }
 
+// One-tap questions, so visitors don't have to think of what to type.
+const QUICK_REPLIES = ["Our services", "Electrification", "BMS systems", "Projects", "Contact details"];
+
+const formatTime = (d: Date) => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+// Replies mix plain lines and "•" bullets; keep each line, and group runs of bullets into a list.
+function MessageText({ text }: { text: string }) {
+  const blocks: React.ReactNode[] = [];
+  let bullets: string[] = [];
+  const flush = () => {
+    if (!bullets.length) return;
+    blocks.push(
+      <ul key={`ul-${blocks.length}`} className="space-y-1">
+        {bullets.map((b) => (
+          <li key={b} className="flex gap-2">
+            <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>,
+    );
+    bullets = [];
+  };
+  text.split("\n").forEach((raw) => {
+    const line = raw.trim();
+    if (line.startsWith("•")) {
+      bullets.push(line.slice(1).trim());
+      return;
+    }
+    flush();
+    if (line) blocks.push(<p key={`p-${blocks.length}`}>{line}</p>);
+  });
+  flush();
+  return <div className="space-y-2">{blocks}</div>;
+}
+
+const BotAvatar = ({ small = false }: { small?: boolean }) => (
+  <span
+    className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-orange-400 text-white shadow-md ${small ? "h-7 w-7" : "h-10 w-10"}`}
+    aria-hidden="true"
+  >
+    <Zap size={small ? 14 : 18} fill="currentColor" />
+  </span>
+);
 
 const Chatbot = () => {
   const navigate = useNavigate();
@@ -21,7 +64,7 @@ const Chatbot = () => {
   const [messages, setMessages] = useState<ChatbotMessage[]>([
     {
       id: 1,
-      text: "Hello! I'm the Enerquest Solutions assistant. You can ask me about our electrical and BMS services, company information, or how to contact us!",
+      text: "Hi there! 👋 I'm the Enerquest assistant.\nAsk me about our electrical and BMS services, our projects, or how to reach the team.",
       isBot: true,
       timestamp: new Date(),
     },
@@ -29,153 +72,179 @@ const Chatbot = () => {
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const nextMessageIdRef = useRef<number>(2);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, isTyping]);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
+    if (!isOpen) return;
+    inputRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
-  const handleSendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inputValue.trim()) return;
-    const userText = inputValue.trim();
-    const userMessage = {
-      id: nextMessageIdRef.current++,
-      text: userText,
-      isBot: false,
-      timestamp: new Date(),
-    };
+  const send = (raw: string) => {
+    const userText = raw.trim();
+    if (!userText || isTyping) return;
 
-    setMessages((prev) => [...prev, userMessage]);
+    setMessages((prev) => [...prev, { id: nextMessageIdRef.current++, text: userText, isBot: false, timestamp: new Date() }]);
     setInputValue("");
     setIsTyping(true);
 
-    // Simulate typing delay
+    // A short pause reads as the assistant "typing".
     setTimeout(() => {
-      const botResponse = getChatbotResponse(userText);
-      const botMessage = {
-        id: nextMessageIdRef.current++,
-        text: botResponse.text,
-        isBot: true,
-        timestamp: new Date(),
-        button: botResponse.button,
-        route: botResponse.route,
-      };
-
-      setMessages((prev) => [...prev, botMessage]);
+      const reply = getChatbotResponse(userText);
+      setMessages((prev) => [
+        ...prev,
+        { id: nextMessageIdRef.current++, text: reply.text, isBot: true, timestamp: new Date(), button: reply.button, route: reply.route },
+      ]);
       setIsTyping(false);
-    }, 1000);
+    }, 900);
   };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    send(inputValue);
+  };
+
+  const userHasSpoken = messages.some((m) => !m.isBot);
 
   return (
     <>
-      {/* Chat Button */}
+      {/* Launcher */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-blue-600 hover:bg-blue-700 text-white p-3 sm:p-4 rounded-full shadow-lg transition-all duration-200 z-50 hover:scale-105"
+        onClick={() => setIsOpen((o) => !o)}
+        aria-label={isOpen ? "Close chat" : "Chat with us"}
+        aria-expanded={isOpen}
+        className="group fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-accent to-orange-400 text-white shadow-[0_10px_30px_-5px_rgba(201,58,18,0.6)] transition-transform duration-300 hover:scale-110 sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
       >
-        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
+        {!isOpen && <span className="chat-ping absolute inset-0 rounded-full bg-accent" aria-hidden="true" />}
+        <span className={`relative transition-transform duration-300 ${isOpen ? "rotate-90" : "group-hover:-rotate-12"}`}>
+          {isOpen ? <X size={26} /> : <MessageCircle size={26} />}
+        </span>
       </button>
 
-      {/* Chat Window */}
+      {/* Window */}
       {isOpen && (
-        <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 w-[calc(100vw-2rem)] sm:w-80 h-96 max-h-[calc(100svh-11rem)] bg-white rounded-lg shadow-2xl border border-gray-200 flex flex-col z-50 animate-in slide-in-from-bottom-2 fade-in-0 duration-300">
+        <div
+          role="dialog"
+          aria-label="Enerquest Assistant chat"
+          className="chat-pop fixed bottom-20 right-4 z-50 flex h-[34rem] max-h-[calc(100svh-7rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-white/60 bg-white shadow-[0_25px_60px_-12px_rgba(11,26,51,0.45)] sm:bottom-24 sm:right-6 sm:w-[23rem]"
+        >
           {/* Header */}
-          <div className="bg-blue-600 text-white p-4 rounded-t-lg flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <MessageCircle size={20} />
-              <span className="font-semibold">Enerquest Assistant</span>
+          <div className="hero-grid-bg relative overflow-hidden bg-ink px-5 pb-5 pt-4 text-white">
+            <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-accent/40 blur-3xl" aria-hidden="true" />
+            <div className="relative flex items-center gap-3">
+              <span className="relative">
+                <BotAvatar />
+                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-ink bg-emerald-400" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-base font-bold leading-tight">Enerquest Assistant</p>
+                <p className="flex items-center gap-1.5 text-xs text-slate-300">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
+                  Online · replies instantly
+                </p>
+              </div>
+              <button
+                onClick={() => setIsOpen(false)}
+                aria-label="Close chat"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-slate-300 transition hover:bg-white/10 hover:text-white"
+              >
+                <X size={18} />
+              </button>
             </div>
-            <div className="w-2 h-2 bg-green-400 rounded-full"></div>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`flex ${
-                  message.isBot ? "justify-start" : "justify-end"
-                }`}
-              >
-                <div
-                  className={`max-w-[80%] p-3 rounded-lg text-sm ${
-                    message.isBot
-                      ? "bg-gray-100 text-gray-800"
-                      : "bg-blue-600 text-white"
-                  }`}
-                >
-                  {message.text.includes("•") ? (
-                    <ul className="list-disc pl-5">
-                      {message.text
-                        .split(/•/)
-                        .filter((line: string) => line.trim() !== "")
-                        .map((line: string, idx: number) => (
-                          <li key={idx}>{line.trim()}</li>
-                        ))}
-                    </ul>
-                  ) : (
-                    message.text
-                  )}
-                  {/* Render button if present */}
-                  {message.button && message.route && (
-                    <button
-                      className="mt-3 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors text-xs"
-                      onClick={() => message.route && navigate(message.route)}
-                    >
-                      {message.button}
-                    </button>
-                  )}
+          <div className="dot-bg flex-1 space-y-4 overflow-y-auto bg-slate-50 px-4 py-5" aria-live="polite">
+            {messages.map((m) => (
+              <div key={m.id} className={`chat-msg flex items-end gap-2 ${m.isBot ? "justify-start" : "justify-end"}`}>
+                {m.isBot && <BotAvatar small />}
+                <div className={`flex max-w-[80%] flex-col ${m.isBot ? "items-start" : "items-end"}`}>
+                  <div
+                    className={`px-4 py-2.5 text-sm leading-relaxed shadow-sm ${m.isBot
+                      ? "rounded-2xl rounded-bl-md border border-slate-200 bg-white text-slate-700"
+                      : "rounded-2xl rounded-br-md bg-gradient-to-br from-accent to-orange-500 text-white"
+                      }`}
+                  >
+                    <MessageText text={m.text} />
+                    {m.button && m.route && (
+                      <button
+                        onClick={() => {
+                          navigate(m.route!);
+                          setIsOpen(false);
+                        }}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition hover:gap-2.5 hover:bg-accent"
+                      >
+                        {m.button} <ArrowRight size={14} />
+                      </button>
+                    )}
+                  </div>
+                  <span className="mt-1 px-1 text-[0.65rem] text-slate-400">{formatTime(m.timestamp)}</span>
                 </div>
               </div>
             ))}
 
             {isTyping && (
-              <div className="flex justify-start">
-                <div className="bg-gray-100 text-gray-800 p-3 rounded-lg text-sm">
-                  <div className="flex space-x-1">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                    <div
-                      className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                      style={{ animationDelay: "0.1s" }}
-                    ></div>
-                    <div
-                      className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                      style={{ animationDelay: "0.2s" }}
-                    ></div>
-                  </div>
+              <div className="chat-msg flex items-end gap-2">
+                <BotAvatar small />
+                <div className="flex gap-1 rounded-2xl rounded-bl-md border border-slate-200 bg-white px-4 py-3.5 shadow-sm" aria-label="Assistant is typing">
+                  {[0, 0.15, 0.3].map((d) => (
+                    <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-accent/70" style={{ animationDelay: `${d}s` }} />
+                  ))}
                 </div>
+              </div>
+            )}
+
+            {/* Shown after every reply, so the starting options are always one tap away. */}
+            {!isTyping && (
+              <div key={messages.length} className="chat-msg flex flex-wrap gap-2 pl-9">
+                {userHasSpoken && (
+                  <p className="w-full text-[0.7rem] font-semibold uppercase tracking-wider text-slate-400">Ask something else</p>
+                )}
+                {QUICK_REPLIES.map((q) => (
+                  <button
+                    key={q}
+                    onClick={() => send(q)}
+                    className="rounded-full border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-accent shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
+                  >
+                    {q}
+                  </button>
+                ))}
               </div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
           {/* Input */}
-          <form
-            onSubmit={handleSendMessage}
-            className="p-4 border-t border-gray-200"
-          >
-            <div className="flex space-x-2">
+          <form onSubmit={handleSubmit} className="border-t border-slate-100 bg-white p-3">
+            <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1.5 pl-4 pr-1.5 transition focus-within:border-accent focus-within:bg-white focus-within:ring-4 focus-within:ring-orange-100">
               <input
+                ref={inputRef}
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Type your message..."
-                className="flex-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm"
-                disabled={isTyping}
+                placeholder="Ask about services, projects…"
+                aria-label="Message"
+                className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"
               />
               <button
                 type="submit"
                 disabled={isTyping || !inputValue.trim()}
-                className="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+                aria-label="Send message"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-orange-400 text-white shadow-md transition hover:scale-105 disabled:scale-100 disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none"
               >
-                <Send size={16} />
+                <Send size={16} className="-ml-0.5" />
               </button>
             </div>
+            <p className="mt-2 text-center text-[0.65rem] text-slate-400">
+              Need a person? Call <a href="tel:9036727331" className="font-semibold text-slate-500 hover:text-accent">90367 27331</a>
+            </p>
           </form>
         </div>
       )}

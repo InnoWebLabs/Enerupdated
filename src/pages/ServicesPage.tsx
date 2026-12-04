@@ -82,6 +82,84 @@ function Explorer({ category, index }: { category: Category; index: number }) {
   );
 }
 
+// Pick a service on the left, see what it covers on the right; both columns share one height.
+function Capabilities() {
+  const [selected, setSelected] = useState(manufacturers[0].name);
+  const panel = useRef<HTMLElement>(null);
+  const active = manufacturers.find((m) => m.name === selected)!;
+  const detail = manufacturersDetails[selected];
+
+  const select = (name: string) => {
+    setSelected(name);
+    if (window.innerWidth < 1024) panel.current?.scrollIntoView({ block: 'nearest' });
+  };
+
+  return (
+    <section className="bg-slate-100 py-16 md:py-24">
+      <Reveal className="wrap">
+        <p className="eyebrow text-accent">Core capabilities</p>
+        <h2 className="mt-3 font-display text-3xl font-extrabold md:text-5xl">Services we provide</h2>
+        <p className="mt-3 max-w-2xl text-slate-600 md:text-lg">
+          From substation design to annual maintenance, one team carries your project from drawing board to handover.
+        </p>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          <div className="flex flex-col gap-2 lg:col-span-5">
+            {manufacturers.map((m) => {
+              const isActive = m.name === selected;
+              return (
+                <button
+                  key={m.name}
+                  type="button"
+                  onClick={() => select(m.name)}
+                  aria-pressed={isActive}
+                  className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all ${isActive
+                    ? 'border-accent bg-white text-ink shadow-lg lg:translate-x-2'
+                    : 'border-transparent bg-white/60 text-slate-700 hover:border-orange-200 hover:bg-white hover:text-accent'
+                    }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${isActive ? 'bg-gradient-to-br from-accent to-orange-400 text-white' : 'bg-orange-50 text-accent'}`}
+                  >
+                    <i className={m.icon} aria-hidden="true" />
+                  </span>
+                  <span className="flex-1">{m.name}</span>
+                  <span aria-hidden="true" className={`hidden lg:inline ${isActive ? 'text-accent' : 'text-slate-300'}`}>→</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <article
+            ref={panel}
+            aria-live="polite"
+            className="scroll-mb-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl md:p-8 lg:col-span-7"
+          >
+            <div key={selected} className="animate-fade-in-up">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-orange-400 text-2xl text-white shadow-lg">
+                  <i className={active.icon} aria-hidden="true" />
+                </span>
+                <h3 className="font-display text-2xl font-extrabold md:text-3xl">{active.name}</h3>
+              </div>
+              <p className="mt-5 leading-relaxed text-slate-600">{active.desc}</p>
+              <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-slate-400">{detail.heading}</p>
+              <ul className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                {detail.points.map((point) => (
+                  <li key={point} className="flex gap-2.5 text-sm text-slate-700">
+                    <i className="fas fa-check-circle mt-0.5 text-accent" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
 export default function ServicesPage() {
   const { hash, key } = useLocation();
 
@@ -118,31 +196,7 @@ export default function ServicesPage() {
         <Explorer key={c.id} category={c} index={i} />
       ))}
 
-      <section className="bg-slate-100 py-16 md:py-24">
-        <div className="wrap">
-          <p className="eyebrow text-accent">Core capabilities</p>
-          <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold md:text-5xl">
-            Manufacturers of all kinds of electrical LT panel boards
-          </h2>
-          <div className="mt-12 grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {manufacturers.map((m, i) => (
-              <Reveal key={m.name} delay={(i % 3) * 100}>
-                <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-xl">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-orange-400 text-xl text-white">
-                    <i className={m.icon} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 font-display text-xl font-bold">{m.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{m.desc}</p>
-                  <details className="mt-4 text-sm text-slate-700">
-                    <summary className="cursor-pointer font-semibold text-accent">Read more</summary>
-                    <div className="mt-3">{manufacturersDetails[m.name].desc}</div>
-                  </details>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Capabilities />
 
       <section className="hero-grid-bg bg-ink py-16 text-white md:py-24">
         <div className="wrap">
