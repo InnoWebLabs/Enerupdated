@@ -56,7 +56,7 @@ html {
 
 /* Custom global styles (Google Font loaded via index.html head) */
 
-* {
+body {
   font-family: "Inter", sans-serif;
 }
 
@@ -538,9 +538,6 @@ html {
   margin-bottom: 0.5rem;
   font-size: 1rem;
 }
-section {
-  margin-bottom: 2rem;
-}
 
 @keyframes rotate-y-1 {
   0% { transform: rotateY(0deg); }
@@ -564,4 +561,80 @@ section {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em]; }
+  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-md bg-accent px-7 py-3.5 font-semibold text-white transition hover:brightness-110; }
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.hero-zoom { animation: hero-zoom 8s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.hero-grid-bg {
+  background-image: radial-gradient(900px circle at 50% 75%, rgba(56, 120, 220, 0.35), transparent 70%);
+}
+.text-gradient-current {
+  background: linear-gradient(90deg, #ff7a3d, #ffc27a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.dot-bg {
+  background-image: radial-gradient(rgba(11, 26, 51, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* 3D lean towards the mouse, with a light spot that follows it. */
+.tilt-card {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out;
+}
+a.tilt-card { position: relative; }
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 150, 90, 0.22), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.tilt-card:hover::after { opacity: 1; }
+
+/* Current running along the process line. */
+.current-line {
+  background: linear-gradient(90deg, #e2e8f0 0 35%, #ff7a3d 50%, #e2e8f0 65% 100%);
+  background-size: 300% 100%;
+  animation: current-x 3.5s linear infinite;
+}
+@keyframes current-x {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@media (max-width: 1023px) {
+  .current-line {
+    background: linear-gradient(180deg, #e2e8f0 0 35%, #ff7a3d 50%, #e2e8f0 65% 100%);
+    background-size: 100% 300%;
+    animation-name: current-y;
+  }
+}
+@keyframes current-y {
+  from { background-position: 0 100%; }
+  to { background-position: 0 0; }
 }

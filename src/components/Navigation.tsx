@@ -1,124 +1,101 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import logo from '../public/images/enerquestlogo.png';
+
+const navItems = [
+  { label: 'Home', path: '/' },
+  { label: 'About', path: '/about' },
+  { label: 'Services', path: '/services' },
+  { label: 'Projects', path: '/projects' },
+  { label: 'Certifications', path: '/certifications' },
+  { label: 'Gallery', path: '/gallery' },
+  { label: 'Contact', path: '/contact' },
+];
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  // show blue background on mobile/tablet for homepage (but keep desktop transparent when not scrolled)
-  const isHome = location.pathname === '/';
-  const navBgClass = !isHome || isScrolled
-    ? 'bg-[#2E66D8] border-b border-blue-700/20'
-    : 'bg-[#2E66D8] lg:bg-transparent';
+  const [isOpen, setIsOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { id: 'home', label: 'Home', icon: 'fas fa-home', path: '/' },
-    { id: 'about', label: 'About', icon: 'fas fa-info-circle', path: '/about' },
-    { id: 'services', label: 'Services', icon: 'fas fa-cogs', path: '/services' },
-    { id: 'projects', label: 'Projects', icon: 'fas fa-project-diagram', path: '/projects' },
-    { id: 'certifications', label: 'Certifications', icon: 'fas fa-certificate', path: '/certifications' },
-    { id: 'gallery', label: 'Gallery', icon: 'fas fa-building', path: '/gallery' },
-    { id: 'contact', label: 'Contact', icon: 'fas fa-envelope', path: '/contact' }
-  ];
+  useEffect(() => setIsOpen(false), [pathname]);
 
-  const handleNavigation = (item: typeof navItems[0]) => {
-    // Always navigate to the page, regardless of current location
-    navigate(item.path);
-    setIsMobileMenuOpen(false);
-  };
-
-  const handleLogoClick = () => {
-    // Always navigate to home page
-    navigate('/');
-  };
+  // Clear over the home hero; a floating dark glass bar everywhere else.
+  const floating = pathname !== '/' || isScrolled || isOpen;
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 shadow-2xl drop-shadow-lg ${navBgClass}`}>
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-4">
-          <div className="flex items-center space-x-3 cursor-pointer" onClick={handleLogoClick}>
-            <img
-              src={logo}
-              alt="Enerquest Solutions logo"
-              className="w-12 h-12 rounded-xl shadow-lg object-contain bg-white/90 p-1"
-            />
-            <div>
-              <span
-                className={`text-xl font-bold transition-colors duration-300 ${
-                  location.pathname !== '/' ? 'text-white' : (isScrolled ? 'text-white' : 'text-white')
-                }`}
-              >
-                Enerquest Solutions
-              </span>
-              <p className={`text-xs transition-colors duration-300 ${
-                location.pathname !== '/' ? 'text-white/80' : (isScrolled ? 'text-white/80' : 'text-white/80')
-              }`}>
-                ISO 9001:2015 Certified
-              </p>
-            </div>
-          </div>
+    <nav className={`fixed inset-x-0 top-0 z-50 text-white transition-all duration-300 ${floating ? 'px-2 pt-2 sm:px-4' : ''}`}>
+      <div
+        className={`mx-auto max-w-7xl border transition-all duration-300 ${
+          floating
+            ? 'rounded-2xl border-white/10 bg-ink/90 shadow-xl shadow-ink/30 backdrop-blur-md'
+            : 'border-transparent'
+        }`}
+      >
+        <div className={`flex items-center justify-between px-3 transition-all duration-300 sm:px-5 ${floating ? 'h-16' : 'h-20'}`}>
+          <Link to="/" className="flex items-center gap-3">
+            <img src={logo} alt="" className="h-11 w-11 rounded-xl bg-white object-contain p-1" />
+            <span className="font-display text-[15px] font-extrabold leading-tight min-[360px]:text-lg">
+              Enerquest Solutions
+              <span className="block font-sans text-[11px] font-medium text-orange-300">ISO 9001:2015 Certified</span>
+            </span>
+          </Link>
 
-          <div className="hidden lg:flex items-center space-x-2">
+          <div className="hidden items-center gap-1 xl:flex">
             {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavigation(item)}
-                className={`nav-item flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl ${
-                  location.pathname === item.path
-                    ? 'bg-white/20 text-white shadow-lg'
-                    : location.pathname === '/' 
-                      ? 'text-white hover:text-white hover:bg-white/10'
-                      : 'text-white/90 hover:bg-white/10'
-                }`}
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
+                    isActive ? 'bg-white/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  }`
+                }
               >
-                <i className={`${item.icon} text-sm`} />
-                <span className="font-medium">{item.label}</span>
-              </button>
+                {item.label}
+              </NavLink>
             ))}
+            <Link to="/contact" className="btn-accent ml-3 !rounded-full !px-5 !py-2.5 text-sm">
+              Request a Quote <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors duration-300 ${
-              isScrolled ? 'text-gray-800 hover:bg-gray-100' : 'text-white hover:bg-white/10'
-            }`}
+            onClick={() => setIsOpen(!isOpen)}
+            className="h-11 w-11 rounded-lg hover:bg-white/10 xl:hidden"
+            aria-label="Menu"
+            aria-expanded={isOpen}
           >
-            <i className={`fas ${isMobileMenuOpen ? 'fa-times' : 'fa-bars'} text-xl`} />
+            <i className={`fas ${isOpen ? 'fa-times' : 'fa-bars'} text-xl`} />
           </button>
         </div>
 
-        <div className={`lg:hidden transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? 'max-h-96 pb-4' : 'max-h-0'}`}>
-          <div className="space-y-2">
+        {isOpen && (
+          <div className="max-h-[calc(100svh-6rem)] overflow-y-auto border-t border-white/10 p-3 xl:hidden">
             {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavigation(item)}
-                className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg ${
-                  location.pathname === item.path
-                    ? 'bg-white/20 text-white'
-                    : location.pathname === '/' 
-                      ? 'text-white hover:text-white hover:bg-white/10'
-                      : 'text-white/90 hover:bg-white/10'
-                }`}
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => setIsOpen(false)}
+                className={({ isActive }) =>
+                  `block rounded-lg px-3 py-3 font-semibold ${isActive ? 'bg-white/15' : 'text-slate-300'}`
+                }
               >
-                <i className={item.icon} />
-                <span className="font-medium">{item.label}</span>
-              </button>
+                {item.label}
+              </NavLink>
             ))}
+            <Link to="/contact" onClick={() => setIsOpen(false)} className="btn-accent mt-3 w-full">
+              Request a Quote
+            </Link>
           </div>
-        </div>
+        )}
       </div>
     </nav>
   );
 }
-
-
