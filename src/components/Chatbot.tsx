@@ -61,6 +61,8 @@ const BotAvatar = ({ small = false }: { small?: boolean }) => (
 const Chatbot = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  // While closing, the window stays mounted to play its exit animation.
+  const [isClosing, setIsClosing] = useState(false);
   const [messages, setMessages] = useState<ChatbotMessage[]>([
     {
       id: 1,
@@ -79,10 +81,22 @@ const Chatbot = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, isTyping]);
 
+  const close = () => {
+    if (!isOpen) return;
+    setIsOpen(false);
+    // With reduced motion there is no exit animation to wait for.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setIsClosing(true);
+  };
+
+  const open = () => {
+    setIsClosing(false);
+    setIsOpen(true);
+  };
+
   useEffect(() => {
     if (!isOpen) return;
     inputRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [isOpen]);
@@ -117,7 +131,7 @@ const Chatbot = () => {
     <>
       {/* Launcher */}
       <button
-        onClick={() => setIsOpen((o) => !o)}
+        onClick={() => (isOpen ? close() : open())}
         aria-label={isOpen ? "Close chat" : "Chat with us"}
         aria-expanded={isOpen}
         className="group fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-accent to-orange-400 text-white shadow-[0_10px_30px_-5px_rgba(201,58,18,0.6)] transition-transform duration-300 hover:scale-110 sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
@@ -129,11 +143,12 @@ const Chatbot = () => {
       </button>
 
       {/* Window */}
-      {isOpen && (
+      {(isOpen || isClosing) && (
         <div
           role="dialog"
           aria-label="Enerquest Assistant chat"
-          className="chat-pop fixed bottom-20 right-4 z-50 flex h-[34rem] max-h-[calc(100svh-7rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-white/60 bg-white shadow-[0_25px_60px_-12px_rgba(11,26,51,0.45)] sm:bottom-24 sm:right-6 sm:w-[23rem]"
+          onAnimationEnd={(e) => e.target === e.currentTarget && !isOpen && setIsClosing(false)}
+          className={`${isOpen ? "chat-pop" : "chat-pop-out pointer-events-none"} fixed bottom-20 right-4 z-50 flex h-[34rem] max-h-[calc(100svh-7rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-white/60 bg-white shadow-[0_25px_60px_-12px_rgba(11,26,51,0.45)] sm:bottom-24 sm:right-6 sm:w-[23rem]`}
         >
           {/* Header */}
           <div className="hero-grid-bg relative overflow-hidden bg-ink px-5 pb-5 pt-4 text-white">
@@ -151,7 +166,7 @@ const Chatbot = () => {
                 </p>
               </div>
               <button
-                onClick={() => setIsOpen(false)}
+                onClick={close}
                 aria-label="Close chat"
                 className="flex h-9 w-9 items-center justify-center rounded-full text-slate-300 transition hover:bg-white/10 hover:text-white"
               >
@@ -177,7 +192,7 @@ const Chatbot = () => {
                       <button
                         onClick={() => {
                           navigate(m.route!);
-                          setIsOpen(false);
+                          close();
                         }}
                         className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition hover:gap-2.5 hover:bg-accent"
                       >

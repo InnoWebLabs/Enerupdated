@@ -69,7 +69,7 @@ export default function Footer() {
             <span className="font-display text-xl font-extrabold">Enerquest Solutions</span>
           </Link>
           <p className="mt-5 max-w-sm leading-relaxed text-slate-300">
-            Government of Karnataka licensed Class 1 electrical contractor and engineering company, based in Bengaluru.
+            Supergrade Licensed Engineering, Procurement & Construction Contractor based in Bengaluru.
           </p>
           <a href={brochure} download="Enerquest_Brochure_2027.pdf" className="btn-accent mt-6 !rounded-full !px-6 !py-3 text-sm">
             <i className="fas fa-download" aria-hidden="true" /> Download Brochure

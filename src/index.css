@@ -914,6 +914,14 @@ a.tilt-card {
   transform-origin: bottom right;
   animation: chat-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
+@keyframes chat-pop-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(16px) scale(0.92); }
+}
+.chat-pop-out {
+  transform-origin: bottom right;
+  animation: chat-pop-out 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
 @keyframes chat-msg {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
@@ -929,7 +937,7 @@ a.tilt-card {
   animation: chat-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .chat-pop, .chat-msg, .chat-ping { animation: none; }
+  .chat-pop, .chat-pop-out, .chat-msg, .chat-ping { animation: none; }
 }
 
 /* Scrollable rows that scroll by swipe/arrows without a visible scrollbar. */
