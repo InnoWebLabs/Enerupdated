@@ -15,8 +15,8 @@ import shakti from '../public/images/home/shakti.jpg';
 
 const services = [
   { id: 'electrification', title: 'Electrification', img: electrification, text: 'HT & LT distribution, substations, lighting, earthing and liaisoning.' },
-  { id: 'panels', title: 'LT Panels', img: panels, text: 'PCC, MCC, APFC, AMF and DG synchronisation panels, built to order.' },
-  { id: 'building', title: 'Building Systems', img: bms, text: 'Fire alarm, CCTV, access control, PA and networking.' },
+  { id: 'panels', title: 'Low Voltage Switchgear and Automation Panel', img: panels, text: 'PCC, MCC, APFC, AMF and DG synchronisation panels, built to order.' },
+  { id: 'building', title: 'Building Management System', img: bms, text: 'Fire alarm, CCTV, access control, PA and networking.' },
   { id: 'automation', title: 'PLC & Automation', img: plc, text: 'PLC programming, HMI, SCADA and drive configuration.' },
 ];
 

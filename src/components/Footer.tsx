@@ -5,8 +5,8 @@ import brochure from '../public/Enerquest_brouchure_2027.pdf';
 const links = ['About', 'Services', 'Projects', 'Certifications', 'Gallery', 'Contact'];
 const services = [
   ['electrification', 'Electrification'],
-  ['panels', 'LT Panels'],
-  ['building', 'Building Systems'],
+  ['panels', 'Low Voltage Switchgear and Automation Panel'],
+  ['building', 'Building Management System'],
   ['automation', 'PLC & Automation'],
 ];
 const socials = [

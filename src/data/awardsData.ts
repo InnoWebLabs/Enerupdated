@@ -141,6 +141,22 @@ export const workCompletionCertificates: WorkCompletionCertificate[] = [
     imagePath: 'trelleborg_completion.jpg',
     client: 'Trelleborg',
     icon: 'fas fa-award'
+  },
+  {
+    id: 'work-completion-4',
+    title: 'Magcore Lamination Work Completion Certificate',
+    description: 'HT/LT electrification, 2000 KVA OLTC transformer, panels and busduct for Magcore Lamination, Tumakuru (Oct 2024 to Aug 2025)',
+    imagePath: 'magcore_work_completion.jpg',
+    client: 'Magcore Lamination',
+    icon: 'fas fa-certificate'
+  },
+  {
+    id: 'work-completion-5',
+    title: 'Difacto Robotics Work Completion Certificate',
+    description: 'Lighting and power wiring, bus bar trunking, LT panel, cabling and earthing for Difacto Robotics and Automation, Bidadi (Apr to Dec 2024)',
+    imagePath: 'difacto_work_completion.jpg',
+    client: 'Difacto Robotics and Automation',
+    icon: 'fas fa-check-circle'
   }
 ];
 

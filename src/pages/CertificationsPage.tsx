@@ -6,6 +6,8 @@ import { awards, workCompletionCertificates } from '../data/awardsData';
 import { certificationsCommitment, compliances } from '../data/certificationsData';
 import iso from '../public/images/awards/iso.jpg';
 import cpri from '../public/images/awards/cpri.jpg';
+import msme from '../public/images/awards/msme.jpg';
+import msmePdf from '../public/MSME_Certificate.pdf';
 import thumb1 from '../public/images/awards/thumb1.jpg';
 import full1 from '../public/images/awards/full1.jpg';
 import thumb2 from '../public/images/awards/thumb2.jpg';
@@ -52,7 +54,8 @@ const awardImages = [
 
 type Slide = { src: string; title: string };
 
-const credentials = [
+// A credential with a pdf opens the full PDF in a new tab; the img is its first page.
+const credentials: { title: string; label: string; img: string; pdf?: string; points: string[] }[] = [
   {
     title: 'ISO 9001:2015',
     label: 'Quality Management System',
@@ -64,6 +67,13 @@ const credentials = [
     label: 'Central Power Research Institute',
     img: cpri,
     points: ['4000A outdoor LT panel', 'IP 55 test to IEC 60529', 'Report dated February 2023'],
+  },
+  {
+    title: 'MSME Udyam Registration',
+    label: 'Ministry of MSME, Govt. of India',
+    img: msme,
+    pdf: msmePdf,
+    points: ['Udyam No. UDYAM-KR-03-0028566', 'Registered as a Small enterprise', 'Manufacturing and electrical installation'],
   },
 ];
 
@@ -94,7 +104,10 @@ export default function CertificationsPage() {
   const step = (by: number) =>
     setViewer((v) => v && { ...v, index: (v.index + by + v.slides.length) % v.slides.length });
 
-  const documents: Slide[] = credentials.map((c) => ({ src: c.img, title: c.title }));
+  const imageCredentials = credentials.filter((c) => !c.pdf);
+  const documents: Slide[] = imageCredentials.map((c) => ({ src: c.img, title: c.title }));
+  const openDocument = (c: (typeof credentials)[number]) => setViewer({ slides: documents, index: imageCredentials.indexOf(c) });
+  const pdfLink = { target: '_blank', rel: 'noopener noreferrer' };
 
   return (
     <div className="text-ink">
@@ -104,24 +117,37 @@ export default function CertificationsPage() {
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.1] md:text-6xl">
             Proof, <span className="text-gradient-current">not just promises.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-slate-300 md:text-lg">
-            Our certificate, test report, client completion letters and recognitions, there to read for yourself.
-          </p>
         </div>
 
         <div className="wrap mt-14 grid gap-6 lg:grid-cols-2">
           {credentials.map((c, i) => (
-            <article key={c.title} onPointerMove={tilt} onPointerLeave={untilt} className="tilt-card glow-card flex flex-col gap-6 rounded-3xl p-6 sm:flex-row md:p-8">
-              <button
-                onClick={() => setViewer({ slides: documents, index: i })}
-                aria-label={`View ${c.title} document`}
-                className="mx-auto h-64 w-48 shrink-0 overflow-hidden rounded-lg bg-white shadow-2xl transition-transform hover:scale-105"
-              >
-                <img src={c.img} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-              </button>
+            <article
+              key={c.title}
+              onPointerMove={tilt}
+              onPointerLeave={untilt}
+              className={`tilt-card glow-card flex flex-col gap-5 rounded-3xl p-5 sm:flex-row md:p-7 ${i === credentials.length - 1 && credentials.length % 2 ? 'lg:col-span-2 lg:mx-auto lg:w-1/2' : ''}`}
+            >
+              {c.pdf ? (
+                <a
+                  href={c.pdf}
+                  {...pdfLink}
+                  aria-label={`Open ${c.title} PDF`}
+                  className="mx-auto block h-[230px] w-[173px] shrink-0 overflow-hidden rounded-lg bg-white shadow-2xl transition-transform hover:scale-105"
+                >
+                  <img src={c.img} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+                </a>
+              ) : (
+                <button
+                  onClick={() => openDocument(c)}
+                  aria-label={`View ${c.title} document`}
+                  className="mx-auto h-[230px] w-[173px] shrink-0 overflow-hidden rounded-lg bg-white shadow-2xl transition-transform hover:scale-105"
+                >
+                  <img src={c.img} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+                </button>
+              )}
               <div>
                 <p className="eyebrow text-orange-300">{c.label}</p>
-                <h2 className="mt-2 font-display text-2xl font-extrabold md:text-3xl">{c.title}</h2>
+                <h2 className="mt-2 font-display text-[1.35rem] font-extrabold md:text-[1.7rem]">{c.title}</h2>
                 <ul className="mt-4 space-y-2 text-sm text-slate-300">
                   {c.points.map((point) => (
                     <li key={point} className="flex gap-3">
@@ -129,9 +155,15 @@ export default function CertificationsPage() {
                     </li>
                   ))}
                 </ul>
-                <button onClick={() => setViewer({ slides: documents, index: i })} className="mt-5 font-semibold text-orange-300 hover:underline">
-                  View document <span aria-hidden="true">→</span>
-                </button>
+                {c.pdf ? (
+                  <a href={c.pdf} {...pdfLink} className="mt-5 inline-block font-semibold text-orange-300 hover:underline">
+                    Open PDF <span aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <button onClick={() => openDocument(c)} className="mt-5 font-semibold text-orange-300 hover:underline">
+                    View document <span aria-hidden="true">→</span>
+                  </button>
+                )}
               </div>
             </article>
           ))}

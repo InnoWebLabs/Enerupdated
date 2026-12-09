@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import ImageLightbox from '../components/ImageLightbox';
 import QuoteBanner from '../components/QuoteBanner';
 import { Reveal, tilt, untilt } from '../components/motion';
 import {
@@ -17,13 +18,13 @@ type Category = {
   intro: string;
   img: string;
   items: string[];
-  details: Record<string, { desc: string; img?: string }>;
+  details: Record<string, { desc?: string; img?: string }>;
 };
 
 const categories: Category[] = [
   { id: 'electrification', title: 'Electrification', intro: 'Power from the HT supply to the last light fitting.', img: electrification, items: electrificationServices, details: electrificationDetails },
-  { id: 'panels', title: 'LT Panels', intro: 'Control and distribution panels, built to order.', img: panels, items: panelPortfolioServices, details: panelPortfolioDetails },
-  { id: 'building', title: 'Building Systems', intro: 'Safety, security and communication for your building.', img: bms, items: bmsServices, details: bmsDetails },
+  { id: 'panels', title: 'Low Voltage Switchgear and Automation Panel', intro: 'Control and distribution panels, built to order.', img: panels, items: panelPortfolioServices, details: panelPortfolioDetails },
+  { id: 'building', title: 'Building Management System', intro: 'Safety, security and communication for your building.', img: bms, items: bmsServices, details: bmsDetails },
   { id: 'automation', title: 'PLC & Automation', intro: 'Machines and processes that run and report themselves.', img: plc, items: plcServices, details: plcDetails },
 ];
 
@@ -31,6 +32,8 @@ const categories: Category[] = [
 function Explorer({ category, index }: { category: Category; index: number }) {
   const [selected, setSelected] = useState(category.items[0]);
   const detail = category.details[selected];
+  const image = detail.img || category.img;
+  const [viewing, setViewing] = useState(false);
   const panel = useRef<HTMLElement>(null);
 
   const select = (item: string) => {
@@ -66,18 +69,28 @@ function Explorer({ category, index }: { category: Category; index: number }) {
 
           <div className="lg:col-span-7">
             <article ref={panel} aria-live="polite" className="scroll-mb-24 overflow-hidden rounded-2xl bg-ink text-white shadow-2xl lg:sticky lg:top-36">
-              <div className="relative h-56 md:h-80">
-                <img key={detail.img || category.img} src={detail.img || category.img} alt="" loading="lazy" className="animate-fade-in-up h-full w-full object-cover" />
+              <div className="relative h-56 overflow-hidden md:h-80">
+                <img key={image} src={image} alt="" loading="lazy" className="animate-fade-in-up h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+                <button
+                  type="button"
+                  onClick={() => setViewing(true)}
+                  className="absolute right-3 top-3 flex items-center gap-2 rounded-full bg-black/55 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-accent md:right-4 md:top-4 md:text-sm"
+                >
+                  <i className="fas fa-expand" aria-hidden="true" /> View full image
+                </button>
               </div>
               <div key={selected} className="animate-fade-in-up p-6 md:p-8">
                 <h3 className="font-display text-2xl font-extrabold">{selected}</h3>
-                <p className="mt-3 leading-relaxed text-slate-300">{detail.desc}</p>
+                {detail.desc && <p className="mt-3 leading-relaxed text-slate-300">{detail.desc}</p>}
               </div>
             </article>
           </div>
         </div>
       </Reveal>
+      {viewing && (
+        <ImageLightbox isOpen imageSrc={image} imageAlt={selected} caption={selected} onClose={() => setViewing(false)} />
+      )}
     </section>
   );
 }

@@ -8,6 +8,7 @@ import hvImage from '../public/images/home/electrification.jpg';
 import panelImage from '../public/images/home/panels.jpg';
 import campusImage from '../public/images/home/homag.jpg';
 import brochure from '../public/Enerquest_brouchure_2027.pdf';
+import panelBrochure from '../public/Enerquest_Panel_Brouchure.pdf';
 import siteImage from '../public/images/home/applied-materials.jpg';
 import factoryImage from '../public/images/home/shakti.jpg';
 
@@ -208,6 +209,9 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href={brochure} download="Enerquest_Brochure_2027.pdf" className="btn-accent">
                 <i className="fas fa-download" aria-hidden="true" /> Download Brochure
+              </a>
+              <a href={panelBrochure} download="Enerquest_Panel_Brochure.pdf" className="btn-accent">
+                <i className="fas fa-download" aria-hidden="true" /> Download Panel Brochure
               </a>
             </div>
           </Reveal>
