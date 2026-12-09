@@ -58,6 +58,62 @@ const BotAvatar = ({ small = false }: { small?: boolean }) => (
   </span>
 );
 
+// A site engineer in a hard hat and hi-vis vest, waving with one arm.
+// Drawn waving to the right, then flipped so the wave points into the page, away from the screen edge.
+const WavingAgent = () => (
+  <svg viewBox="0 0 112 120" className="h-full w-full -scale-x-100 drop-shadow-lg" aria-hidden="true">
+    {/* Body: navy shirt under an orange hi-vis vest with reflective stripes */}
+    <path d="M26 120 V96 a24 18 0 0 1 48 0 V120 Z" fill="#1e3a5f" />
+    <path d="M30 120 V94 a20 14 0 0 1 14 -13 L48 120 Z M70 120 V94 a20 14 0 0 0 -14 -13 L52 120 Z" fill="#f97316" />
+    <rect x="30" y="100" width="18" height="4" fill="#e5e7eb" />
+    <rect x="52" y="100" width="18" height="4" fill="#e5e7eb" />
+    <rect x="30" y="110" width="18" height="4" fill="#e5e7eb" />
+    <rect x="52" y="110" width="18" height="4" fill="#e5e7eb" />
+    {/* Resting arm */}
+    <rect x="18" y="86" width="10" height="30" rx="5" fill="#1e3a5f" />
+    <circle cx="23" cy="117" r="5" fill="#e0a872" />
+    {/* Waving arm */}
+    <g className="agent-wave">
+      <path d="M70 88 L86 60" stroke="#1e3a5f" strokeWidth="10" strokeLinecap="round" />
+      <circle cx="88" cy="55" r="6.5" fill="#e0a872" />
+      <path d="M84 50 l-1 -5 M88 48.5 v-5.5 M92 50 l1.5 -5" stroke="#e0a872" strokeWidth="3" strokeLinecap="round" />
+    </g>
+    {/* Neck and head */}
+    <rect x="45" y="70" width="10" height="10" fill="#d99a63" />
+    <circle cx="50" cy="56" r="17" fill="#e0a872" />
+    <circle cx="43" cy="58" r="2" fill="#1f2937" />
+    <circle cx="57" cy="58" r="2" fill="#1f2937" />
+    <circle cx="39.5" cy="63" r="2.5" fill="#f87171" opacity="0.45" />
+    <circle cx="60.5" cy="63" r="2.5" fill="#f87171" opacity="0.45" />
+    <path d="M44 64 q6 5 12 0" stroke="#1f2937" strokeWidth="2" fill="none" strokeLinecap="round" />
+    {/* Hard hat */}
+    <path d="M32 50 a18 17 0 0 1 36 0 Z" fill="#facc15" />
+    <rect x="47.5" y="34" width="5" height="16" rx="2" fill="#eab308" />
+    <rect x="27" y="48" width="46" height="5" rx="2.5" fill="#eab308" />
+  </svg>
+);
+
+// The engineer rising out of the chat button: .agent-perch cuts the figure's base in a curve just
+// outside the button, and the inner layer slides up through that cut, so the figure seems to pop out of it.
+function AgentPerch({ leaving, onGone, onClick }: { leaving: boolean; onGone: () => void; onClick?: () => void }) {
+  return (
+    <div className={`agent-perch fixed z-40 ${onClick && !leaving ? "" : "pointer-events-none"}`} aria-hidden={!onClick}>
+      <div
+        className={`h-full w-full ${leaving ? "agent-out" : "agent-pop"}`}
+        onAnimationEnd={(e) => e.target === e.currentTarget && leaving && onGone()}
+      >
+        {onClick ? (
+          <button onClick={onClick} aria-label="Chat with us" className="block h-full w-full">
+            <WavingAgent />
+          </button>
+        ) : (
+          <WavingAgent />
+        )}
+      </div>
+    </div>
+  );
+}
+
 const Chatbot = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
@@ -89,9 +145,26 @@ const Chatbot = () => {
   };
 
   const open = () => {
+    setShowAgent(false);
     setIsClosing(false);
     setIsOpen(true);
   };
+
+  // Greet on every page load: the agent pops up shortly after the site opens, then leaves on its own.
+  // (Moving between pages doesn't reload, so it doesn't repeat while browsing.)
+  const [showAgent, setShowAgent] = useState(false);
+  const [agentLeaving, setAgentLeaving] = useState(false);
+  // Separate from the greeting: the engineer waves above the chat button only while a mouse hovers it.
+  const [hoverAgent, setHoverAgent] = useState<"off" | "on" | "leaving">("off");
+  useEffect(() => {
+    // Appears 5 seconds after the page renders and stays for 4 seconds.
+    const show = setTimeout(() => setShowAgent(true), 5000);
+    const hide = setTimeout(() => setAgentLeaving(true), 5000 + 4000);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -129,8 +202,38 @@ const Chatbot = () => {
 
   return (
     <>
+      {/* Greeting agent */}
+      {showAgent && !isOpen && !isClosing && (
+        <>
+          <div
+            className={`${agentLeaving ? "agent-out pointer-events-none" : "agent-pop"} fixed bottom-[6.25rem] right-[6.25rem] z-50 max-w-[13rem] rounded-2xl rounded-br-md border border-slate-200 bg-white py-3 pl-4 pr-8 text-sm text-slate-700 shadow-xl sm:bottom-[7.5rem] sm:right-[7.5rem]`}
+          >
+            <button
+              onClick={() => setAgentLeaving(true)}
+              aria-label="Dismiss greeting"
+              className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            >
+              <X size={14} />
+            </button>
+            <p className="font-display font-bold text-ink">Hi there! 👋</p>
+            <p className="mt-0.5 leading-snug">Planning an electrical project? I can help.</p>
+            <button onClick={open} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-accent hover:gap-2 transition-all">
+              Chat with us <ArrowRight size={13} />
+            </button>
+          </div>
+          <AgentPerch leaving={agentLeaving} onGone={() => setShowAgent(false)} onClick={open} />
+        </>
+      )}
+
+      {/* Hover wave: no text, only while the mouse is on the chat button */}
+      {hoverAgent !== "off" && !isOpen && !isClosing && !(showAgent && !agentLeaving) && (
+        <AgentPerch leaving={hoverAgent === "leaving"} onGone={() => setHoverAgent("off")} />
+      )}
+
       {/* Launcher */}
       <button
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHoverAgent("on")}
+        onPointerLeave={() => setHoverAgent((h) => (h === "on" ? "leaving" : h))}
         onClick={() => (isOpen ? close() : open())}
         aria-label={isOpen ? "Close chat" : "Chat with us"}
         aria-expanded={isOpen}
