@@ -16,7 +16,7 @@ export const compliances = [
   { code: 'GC', name: 'General Compliance' },
   { code: 'SE', name: 'Shops & Establishments' },
   { code: 'PPE', name: 'Personal Protective Equipment Policy' },
-  { code: 'ECCL', name: 'Class I Electrical Contractor License' },
+  { code: 'ECCL', name: 'Supergrade Licensed Engineering' },
   { code: 'SC', name: 'Statutory Compliances' },
   { code: 'QA/QC', name: 'Quality Assurance & Quality Control Policy' },
   { code: 'EHS', name: 'Environment Health & Safety Aspects' },

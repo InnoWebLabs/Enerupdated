@@ -196,7 +196,7 @@ export default function AboutPage() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow text-accent">Who we are</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight md:text-5xl">Professionally managed, Class 1 licensed.</h2>
+            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight md:text-5xl">Professionally managed, Supergrade Licensed Engineering.</h2>
             <p className="mt-5 leading-relaxed text-slate-600">
               We specialize in design, supply, installation, testing and commissioning of electrical systems for
               industrial and commercial projects. Our portfolio includes large and complex engineering contracts executed

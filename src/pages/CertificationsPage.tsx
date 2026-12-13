@@ -8,6 +8,7 @@ import iso from '../public/images/awards/iso.jpg';
 import cpri from '../public/images/awards/cpri.jpg';
 import msme from '../public/images/awards/msme.jpg';
 import msmePdf from '../public/MSME_Certificate.pdf';
+import cpriPdf from '../public/CPRI_Documents.pdf';
 import thumb1 from '../public/images/awards/thumb1.jpg';
 import full1 from '../public/images/awards/full1.jpg';
 import thumb2 from '../public/images/awards/thumb2.jpg';
@@ -63,10 +64,11 @@ const credentials: { title: string; label: string; img: string; pdf?: string; po
     points: ['Design, development and manufacturing of LT panels', 'HT & LT distribution systems and lighting', 'LV, fire safety and security systems'],
   },
   {
-    title: 'CPRI test report',
+    title: 'CPRI test reports',
     label: 'Central Power Research Institute',
     img: cpri,
-    points: ['4000A outdoor LT panel', 'IP 55 test to IEC 60529', 'Report dated February 2023'],
+    pdf: cpriPdf,
+    points: ['Short-circuit withstand: 65kA for 1 s, 143kA peak', 'Temperature-rise test to IEC 61439', 'IP 55 test to IEC 60529', '4000A outdoor LT panel, Feb to May 2023'],
   },
   {
     title: 'MSME Udyam Registration',
@@ -157,7 +159,7 @@ export default function CertificationsPage() {
                 </ul>
                 {c.pdf ? (
                   <a href={c.pdf} {...pdfLink} className="mt-5 inline-block font-semibold text-orange-300 hover:underline">
-                    Open PDF <span aria-hidden="true">→</span>
+                    View document <span aria-hidden="true">→</span>
                   </a>
                 ) : (
                   <button onClick={() => openDocument(c)} className="mt-5 font-semibold text-orange-300 hover:underline">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import ImageLightbox from '../components/ImageLightbox';
 import QuoteBanner from '../components/QuoteBanner';
 import { Reveal, tilt, untilt } from '../components/motion';
@@ -43,7 +43,7 @@ function Explorer({ category, index }: { category: Category; index: number }) {
   };
 
   return (
-    <section id={category.id} className={`scroll-mt-36 py-16 md:py-24 ${index % 2 ? 'bg-white' : 'dot-bg bg-slate-50'}`}>
+    <section id={category.id} className={`scroll-mt-36 py-16 md:py-24 ${index % 2 ? 'bg-white' : 'dot-bg bg-slate-50'} ${index === 0 ? 'md:pt-16' : ''}`}>
       <Reveal className="wrap">
         <p className="eyebrow text-accent">0{index + 1} · {category.items.length} services</p>
         <h2 className="mt-3 font-display text-3xl font-extrabold md:text-5xl">{category.title}</h2>
@@ -195,15 +195,31 @@ export default function ServicesPage() {
           <p className="mx-auto mt-5 max-w-2xl text-slate-300 md:text-lg">
             Professional electrical contracting and maintenance, with experience in the commercial and retail sectors.
           </p>
-          <nav aria-label="Service categories" className="mt-9 flex flex-wrap justify-center gap-3">
-            {categories.map((c) => (
-              <a key={c.id} href={`#${c.id}`} className="glow-card rounded-full px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:!bg-accent">
-                {c.title}
-              </a>
-            ))}
+          <nav aria-label="Equipment and testing" className="mt-9 flex justify-center">
+            <Link
+              to="/services/equipment"
+              className="group relative inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-accent to-orange-400 py-2.5 pl-2.5 pr-6 text-sm font-bold text-white shadow-lg shadow-orange-900/50 ring-1 ring-white/20 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/40 hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/60 md:text-base"
+            >
+              <span aria-hidden="true" className="absolute inset-0 -z-10 animate-ping rounded-full bg-accent/40 [animation-duration:2.5s]" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-accent transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+                <i className="fas fa-bolt" aria-hidden="true" />
+              </span>
+              Equipment &amp; Testing Capabilities
+              <i className="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
+            </Link>
           </nav>
         </div>
       </header>
+
+      <nav aria-label="Service categories" className="dot-bg bg-slate-50 pt-10 md:pt-14">
+        <div className="wrap flex flex-wrap justify-center gap-3">
+          {categories.map((c) => (
+            <a key={c.id} href={`#${c.id}`} className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white hover:shadow-lg">
+              {c.title}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       {categories.map((c, i) => (
         <Explorer key={c.id} category={c} index={i} />

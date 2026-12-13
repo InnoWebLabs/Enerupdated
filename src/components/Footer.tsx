@@ -17,13 +17,14 @@ const socials = [
 const address = '#58, 1st Cross, K K Road, Behind Metro Station, Maheswari Nagar, T. Dasarahalli, Bangalore - 560057';
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('Enerquest Solutions Pvt Ltd, ' + address)}`;
 const contacts = [
-  { icon: 'fas fa-phone', label: 'Call us', lines: [['+91 90367 27331', 'tel:+919036727331']] },
+  { icon: 'fas fa-phone', label: 'Call us', lines: [['+91 90367 27331', 'tel:+919036727331'], ['+91 94491 66611', 'tel:+919449166611']] },
   {
     icon: 'fas fa-envelope',
     label: 'Email us',
     lines: [
       ['info@enerquest.in', 'mailto:info@enerquest.in'],
       ['venkatesh@enerquest.in', 'mailto:venkatesh@enerquest.in'],
+      ['ganesh.mv@enerquest.in', 'mailto:ganesh.mv@enerquest.in'],
     ],
   },
   { icon: 'fas fa-map-marker-alt', label: 'Visit us', lines: [['T. Dasarahalli, Bengaluru', directions]] },

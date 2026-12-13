@@ -27,7 +27,7 @@ const projects = [
 ];
 
 const reasons = [
-  { icon: 'fas fa-bolt', title: 'Class 1 licence', text: 'Licensed by the Government of Karnataka for electrical contracting.' },
+  { icon: 'fas fa-bolt', title: 'Supergrade Licensed Engineering', text: 'Licensed by the Government of Karnataka for electrical contracting.' },
   { icon: 'fas fa-certificate', title: 'ISO 9001:2015', text: 'A certified quality management system behind every job.' },
   { icon: 'fas fa-shield-alt', title: 'CPRI approved', text: 'Products tested with the Central Power Research Institute.' },
   { icon: 'fas fa-headset', title: '24/7 support', text: 'Breakdown, shutdown and annual maintenance services.' },

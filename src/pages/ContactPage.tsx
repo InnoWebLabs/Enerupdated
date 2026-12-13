@@ -7,13 +7,14 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 const calendly = 'https://calendly.com/stormedak/30min';
 
 const details: { icon: string; label: string; lines: [string, string][] }[] = [
-  { icon: 'fas fa-phone', label: 'Call us', lines: [['+91 90367 27331', 'tel:+919036727331']] },
+  { icon: 'fas fa-phone', label: 'Call us', lines: [['+91 90367 27331', 'tel:+919036727331'], ['+91 94491 66611', 'tel:+919449166611']] },
   {
     icon: 'fas fa-envelope',
     label: 'Email us',
     lines: [
       ['info@enerquest.in', 'mailto:info@enerquest.in'],
       ['venkatesh@enerquest.in', 'mailto:venkatesh@enerquest.in'],
+      ['ganesh.mv@enerquest.in', 'mailto:ganesh.mv@enerquest.in'],
     ],
   },
   { icon: 'fas fa-map-marker-alt', label: 'Visit us', lines: [[address, directions]] },
